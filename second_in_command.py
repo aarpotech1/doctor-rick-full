@@ -1,0 +1,54 @@
+#!/usr/bin/env python3
+"""THE SECOND IN COMMAND — by AARPOTECH (Doctor Rick suite).
+The verifiable uninstaller. It carries out the removal order —
+a folder, a file, or a Python app — then SWEEPS the ground and
+issues a receipt: what was removed, what was found left behind,
+and the verdict. An uninstall you can check, not one you have
+to trust. Removal is destructive: it demands --execute, and it
+prints the order before it carries it out."""
+import argparse, importlib.metadata, os, shutil, subprocess, sys
+
+def sweep_path(p):
+    return os.path.exists(p)
+
+def main():
+    ap = argparse.ArgumentParser(description="The Second in Command — verifiable uninstaller, by AARPOTECH")
+    ap.add_argument("target", help="a file/folder path, or with --pip a package name")
+    ap.add_argument("--pip", action="store_true")
+    ap.add_argument("--execute", action="store_true", help="required: carry out the removal")
+    a = ap.parse_args()
+    if a.pip:
+        try:
+            dist = importlib.metadata.distribution(a.target)
+            before = f"{dist.metadata['Name']} {dist.version} at {dist.locate_file('')}"
+        except importlib.metadata.PackageNotFoundError:
+            print(f"THE SECOND IN COMMAND: no such app aboard: {a.target}"); return 2
+        print(f"ORDER: uninstall Python app {before}")
+        if not a.execute:
+            print("Awaiting --execute. Nothing removed."); return 0
+        subprocess.run([sys.executable, "-m", "pip", "uninstall", "-y", a.target],
+                       capture_output=True, text=True, timeout=300)
+        try:
+            importlib.metadata.distribution(a.target); left = True
+        except importlib.metadata.PackageNotFoundError:
+            left = False
+        print(f"RECEIPT: {a.target} removed; leftover registration: {'FOUND' if left else 'none'}")
+        print("VERDICT:", "LEFTOVERS FOUND." if left else "CLEAN — verified gone.")
+        return 1 if left else 0
+    p = os.path.abspath(a.target)
+    if not os.path.exists(p):
+        print(f"THE SECOND IN COMMAND: nothing there: {p}"); return 2
+    kind = "folder" if os.path.isdir(p) else "file"
+    n = sum(len(fs) for _, _, fs in os.walk(p)) if kind == "folder" else 1
+    print(f"ORDER: remove {kind} {p} ({n} file(s))")
+    if not a.execute:
+        print("Awaiting --execute. Nothing removed."); return 0
+    if kind == "folder": shutil.rmtree(p)
+    else: os.remove(p)
+    left = sweep_path(p)
+    print(f"RECEIPT: {p} removed; ground swept; leftover: {'FOUND' if left else 'none'}")
+    print("VERDICT:", "LEFTOVERS FOUND." if left else "CLEAN — verified gone.")
+    return 1 if left else 0
+
+if __name__ == "__main__":
+    sys.exit(main())

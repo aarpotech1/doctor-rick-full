@@ -1,0 +1,21 @@
+DOCTOR RICK 1.0 — FULL VERSION, by AARPOTECH — $20  [STABLE BUILD, declared by the Captain 2026-12-22]
+Six instruments under Captain Rick's command:
+  1. Captain Rick's Just Examination — read-only drive diagnosis
+  2. The Spin Man — the deep surface exercise pass (write-verify)
+  3. Total Defrag — ordered rewrite, hash-verified (spinning disks)
+  4. The Captain's Updater — app updates, list first (winget on Windows)
+  5. The Second in Command — verifiable uninstaller, with receipt
+  6. CPU Peak Meter — whole-system meter on the Captain's rail
+PLATFORM: Windows 11, backwards compatible to Windows 10.
+Runs anywhere Python 3.10+ runs (python.org or the Microsoft
+Store). Double-click RUN-DOCTOR-RICK.bat, or:
+    python doctor_rick.py 1 D:\  (and so on, by number)
+The CPU Peak Meter also uses the psutil package (pip install psutil).
+Every instrument prints its law before it acts: the Examination
+never writes; the Spin Man refuses without --exercise; the
+Second in Command refuses without --execute; the Updater lists
+before it touches. Diagnosis follows the published-standard
+checklist; sanitization, when needed, follows the published
+DoD 5220.22-M tradition and is a separate operation.
+Donations: PayPal rmetcough@gmail.com · gofund.me/7d165f8b
+All sales final. #Aarpotech1Deals #DontGiveUp #GodIsGood
