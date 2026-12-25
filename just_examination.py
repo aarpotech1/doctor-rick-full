@@ -109,10 +109,12 @@ def main():
     if a.diagnose:
         print("DIAGNOSTIC — CAPTAIN RICK'S JUST EXAMINATION (read-only: never writes)")
         ok = True
+        tasks = []
         if not a.target:
             print("  target    none given — the house check only")
         elif not os.path.exists(a.target):
             print(f"  target    {a.target} — NOT FOUND"); ok = False
+            tasks.append("TASK: check the target path — nothing stands there")
         else:
             kind = "file/image" if os.path.isfile(a.target) else "device"
             try:
@@ -120,8 +122,14 @@ def main():
                 print(f"  target    {a.target} — {kind}, readable")
             except OSError as e:
                 print(f"  target    {a.target} — {kind}, NOT READABLE ({e})"); ok = False
-        print(f"  smartctl  {'aboard' if shutil.which('smartctl') else 'STANDBY — not installed'}")
+                tasks.append("TASK: the target cannot be read — check its permissions, or run where it is mounted")
+        if shutil.which("smartctl"):
+            print("  smartctl  aboard")
+        else:
+            print("  smartctl  STANDBY — not installed")
+            tasks.append("TASK: install smartmontools for SMART counters (optional — the scan stands without it)")
         print(f"  block     {a.block_kb} KB per read, slow over {a.slow_ms} ms")
+        for t in tasks: print("  " + t)
         print("VERDICT:", "READY — Just Examination can run." if ok else "NOT READY — see above.")
         return 0 if ok else 2
     if not a.target or not os.path.exists(a.target):

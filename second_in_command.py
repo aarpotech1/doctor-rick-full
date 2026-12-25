@@ -23,22 +23,26 @@ def main():
     if a.diagnose:
         print("DIAGNOSTIC — THE SECOND IN COMMAND (the verifiable uninstaller)")
         ok = True
+        tasks = []
         if a.pip:
             try:
                 dist = importlib.metadata.distribution(a.target)
                 print(f"  app       {dist.metadata['Name']} {dist.version} aboard")
             except (importlib.metadata.PackageNotFoundError, TypeError):
                 print(f"  app       {a.target} — NOT ABOARD"); ok = False
+                tasks.append("TASK: check the package name — nothing by it is aboard")
         elif not a.target:
             print("  target    none given — the house check only")
         else:
             p = os.path.abspath(a.target)
             if not os.path.exists(p):
                 print(f"  target    {p} — NOT FOUND"); ok = False
+                tasks.append("TASK: check the target path — nothing stands there")
             else:
                 kind = "folder" if os.path.isdir(p) else "file"
                 n = sum(len(fs) for _, _, fs in os.walk(p)) if kind == "folder" else 1
                 print(f"  target    {p} — {kind}, {n} file(s)")
+        for t in tasks: print("  " + t)
         print("VERDICT:", "READY — the Second in Command can run with --execute." if ok
               else "NOT READY — see above.")
         return 0 if ok else 2

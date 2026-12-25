@@ -23,18 +23,23 @@ def main():
     if a.diagnose:
         print("DIAGNOSTIC — THE SPIN MAN (the write-verify pass)")
         ok = True
+        tasks = []
         if not a.target:
             print("  target    none given — the house check only")
         elif a.device:
             print(f"  target    {a.target} — a live device (root required)")
         elif not os.path.isfile(a.target):
             print(f"  target    {a.target} — NOT FOUND (a live device needs --device)"); ok = False
+            tasks.append("TASK: check the target path, or add --device for a live device")
         else:
             writable = os.access(a.target, os.W_OK)
             print(f"  target    {a.target} — {os.path.getsize(a.target)} bytes, "
                   f"{'writable' if writable else 'NOT WRITABLE'}")
             ok = ok and writable
+            if not writable:
+                tasks.append("TASK: the target is not writable — the pass writes the same data back")
         print(f"  block     {a.block_kb} KB per exercise cycle")
+        for t in tasks: print("  " + t)
         print("VERDICT:", "READY — the Spin Man can run with --exercise." if ok else "NOT READY — see above.")
         return 0 if ok else 2
     if not a.exercise:

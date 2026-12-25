@@ -37,8 +37,8 @@ def main():
         r = run("doctor_rick.py")
         ok = r.returncode == 0 and all(k in r.stdout for k in
              ("Just Examination", "Spin Man", "Total Defrag", "Updater",
-              "Second in Command", "CPU Peak Meter", "Diagnostic"))
-        check("the door lists all seven instruments", ok, r.stdout + r.stderr)
+              "Second in Command", "CPU Peak Meter", "Diagnostic", "End Task"))
+        check("the door lists all eight instruments", ok, r.stdout + r.stderr)
         r = run("doctor_rick.py", "9")
         check("a bad instrument number is refused plainly",
               r.returncode == 2 and "No instrument numbered 9" in r.stdout, r.stdout)
@@ -48,8 +48,8 @@ def main():
 
         r = run("diagnose.py")
         ok = (r.returncode == 0 and "EXCEL" in r.stdout and "READY" in r.stdout
-              and "INSTRUMENTS THAT STAND: 6/6" in r.stdout)
-        check("the Diagnostic checks the house, every instrument and Excel",
+              and "INSTRUMENTS THAT STAND: 7/7" in r.stdout and "THE TASKS" in r.stdout)
+        check("the Diagnostic checks the house, every instrument and Excel, and lists its tasks",
               ok, r.stdout + r.stderr)
         r = run("doctor_rick.py", "7")
         check("the door runs the Diagnostic by number",
@@ -60,11 +60,16 @@ def main():
                              ("total_defrag.py", (tmp,)),
                              ("captains_updater.py", ()),
                              ("second_in_command.py", (img,)),
-                             ("cpu_peak_meter.py", ())):
+                             ("cpu_peak_meter.py", ()),
+                             ("end_task.py", ())):
             r = run(script, "--diagnose", *args)
             check(f"{script} gives a read-only diagnostic",
                   r.returncode == 0 and "DIAGNOSTIC" in r.stdout and "READY" in r.stdout,
                   r.stdout + r.stderr)
+
+        r = run("just_examination.py", "--diagnose", os.path.join(tmp, "nope.img"))
+        check("a failing diagnostic writes the task that fixes it",
+              r.returncode == 2 and "TASK:" in r.stdout, r.stdout)
 
         r = run("just_examination.py", img, "--block-kb", "64")
         check("Just Examination scans an image and passes it", r.returncode == 0
@@ -120,6 +125,29 @@ def main():
         ok = r.returncode == 0 and all(k in r.stdout for k in
              ("WHOLE-SYSTEM METER", "CPU", "RAM"))
         check("CPU Peak Meter draws the whole-system rail", ok, r.stdout + r.stderr)
+
+        dummy = subprocess.Popen(
+            [sys.executable, "-c",
+             "import sys, time; f = open(sys.argv[1], 'rb'); print('READY', flush=True); time.sleep(60)",
+             img], stdout=subprocess.PIPE, text=True)
+        try:
+            dummy.stdout.readline()
+            r = run("end_task.py", "--file", img)
+            check("End Task names the program holding a file open",
+                  r.returncode == 0 and str(dummy.pid) in r.stdout, r.stdout + r.stderr)
+            r = run("end_task.py", "--pid", str(dummy.pid))
+            check("End Task lists the order without --execute and ends nothing",
+                  r.returncode == 0 and "Awaiting --execute" in r.stdout
+                  and dummy.poll() is None, r.stdout + r.stderr)
+            r = run("end_task.py", "--pid", str(dummy.pid), "--execute")
+            check("End Task ends the program and proves it gone",
+                  r.returncode == 0 and "CLEAN" in r.stdout, r.stdout + r.stderr)
+            check("the ended program is truly gone", dummy.poll() is not None)
+        finally:
+            if dummy.poll() is None:
+                dummy.kill()
+                dummy.wait()
+            dummy.stdout.close()
 
         home = os.path.join(tmp, "Installed")
         r = run("install.py", "--prefix", home)

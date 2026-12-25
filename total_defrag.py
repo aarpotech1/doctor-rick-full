@@ -42,6 +42,7 @@ def gather(folder, skip):
 def diagnose(a):
     print("DIAGNOSTIC — TOTAL DEFRAG (read-only: nothing is touched)")
     ok = True
+    tasks = []
     dest = folder = ""
     if not a.folder:
         print("  folder    none given — the house check only")
@@ -50,6 +51,7 @@ def diagnose(a):
         dest = folder + (".defragged" if a.copy_out else ".defrag-staging")
         if not os.path.isdir(folder):
             print(f"  folder    {folder} — NOT FOUND"); ok = False
+            tasks.append("TASK: check the folder path — it does not stand")
         else:
             files, dirs = gather(folder, os.path.abspath(dest))
             total = sum(s for _, _, s in files)
@@ -60,12 +62,16 @@ def diagnose(a):
                 enough = free >= total
                 print(f"  room      {free} bytes free beside it — {'enough' if enough else 'NOT ENOUGH'}")
                 ok = ok and enough
+                if not enough:
+                    tasks.append("TASK: free space beside the folder — the rewrite needs room for the fresh copies")
             except OSError as e:
                 print(f"  room      could not be read ({e})")
             if os.path.exists(dest):
                 print(f"  staging   {dest} already stands from an earlier run"); ok = False
+                tasks.append(f"TASK: move or delete {dest}, then run again")
             else:
                 print("  staging   clear")
+    for t in tasks: print("  " + t)
     print("VERDICT:", "READY — Total Defrag can run." if ok else "NOT READY — see above.")
     return 0 if ok else 2
 
@@ -131,6 +137,7 @@ def main():
         else:
             bad.append((rel, why))
             print(f"  [{i}/{len(files)}] {rel} — FAILED: {why}")
+            print(f"  TASK: end the program locking it — python end_task.py --file \"{p}\" --execute")
     if bad:
         print(f"RECEIPT: {len(good)}/{len(files)} files rewritten in order and verified in {dest}")
         for rel, why in bad: print(f"  FAILED: {rel} — {why}")

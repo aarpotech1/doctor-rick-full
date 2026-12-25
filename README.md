@@ -1,5 +1,5 @@
 DOCTOR RICK 1 — FULL VERSION, by AARPOTECH — $20  [STABLE BUILD — build 1, declared by the Captain 2026-12-22]
-Seven instruments under Captain Rick's command:
+Eight instruments under Captain Rick's command:
   1. Captain Rick's Just Examination — read-only drive diagnosis
   2. The Spin Man — the deep surface exercise pass (write-verify)
   3. Total Defrag — ordered rewrite, hash-verified (spinning disks)
@@ -7,6 +7,7 @@ Seven instruments under Captain Rick's command:
   5. The Second in Command — verifiable uninstaller, with receipt
   6. CPU Peak Meter — whole-system meter on the Captain's rail
   7. Diagnostic — the suite's own check: instruments, roads, and Excel while it runs
+  8. End Task — the end-task program: names and ends programs locking a file, with a receipt
 PLATFORM: Windows 11, backwards compatible to Windows 10.
 Runs anywhere Python 3.10+ runs (python.org or the Microsoft
 Store). Double-click RUN-DOCTOR-RICK.bat, or:

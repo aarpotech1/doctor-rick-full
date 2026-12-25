@@ -31,11 +31,19 @@ def main():
         win = platform.system() == "Windows"
         winget = shutil.which("winget")
         pip_ok = importlib.util.find_spec("pip") is not None
+        tasks = []
         print(f"  platform  {platform.system()} {platform.release()}")
         print(f"  winget    {'aboard' if winget else 'not on this machine'}"
               + (" — the Windows road" if win else ""))
         print(f"  pip       {'aboard' if pip_ok else 'NOT ABOARD'}")
         road = (win and winget) or pip_ok
+        if not winget:
+            tasks.append("TASK: winget is not aboard — on Windows it is the apps road; elsewhere pip is")
+        if not pip_ok:
+            tasks.append("TASK: pip is not aboard — the Updater lists no Python apps")
+        if not road:
+            tasks.append("TASK: install pip (or winget on Windows) so the Updater has a road")
+        for t in tasks: print("  " + t)
         print("VERDICT:", "READY — the Updater can list its apps." if road
               else "NOT READY — neither winget nor pip is aboard.")
         return 0 if road else 2

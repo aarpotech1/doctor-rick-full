@@ -50,6 +50,7 @@ def read():
 def diagnose():
     print("DIAGNOSTIC — CPU PEAK METER (read-only: nothing is touched)")
     ok = True
+    tasks = []
     print(f"  psutil    aboard {psutil.__version__}")
     print(f"  cores     {psutil.cpu_count() or 'hidden'}")
     try:
@@ -62,12 +63,14 @@ def diagnose():
     except Exception as e:
         ok = False
         print(f"  memory    NOT READABLE ({e})")
+        tasks.append("TASK: the memory reading is hidden — check psutil's access on this machine")
     try:
         import os
         os.getloadavg()
         print("  load      readable")
     except (OSError, AttributeError):
         print("  load      STANDBY — hidden by this house")
+    for t in tasks: print("  " + t)
     print("VERDICT:", "READY — the meter can read." if ok else "NOT READY — see above.")
     return 0 if ok else 2
 
