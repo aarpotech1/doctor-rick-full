@@ -11,6 +11,7 @@ TOOLS = [
     ("4", "The Captain's Updater", "captains_updater.py", "app updates — list first, nothing in the dark"),
     ("5", "The Second in Command", "second_in_command.py", "verifiable uninstaller — removal with a receipt"),
     ("6", "CPU Peak Meter", "cpu_peak_meter.py", "the whole-system meter on the Captain's rail"),
+    ("7", "Diagnostic", "diagnose.py", "the suite's own check — instruments, roads, Excel while it runs"),
 ]
 def main():
     try: sys.stdout.reconfigure(encoding="utf-8", errors="replace")

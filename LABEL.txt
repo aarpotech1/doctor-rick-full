@@ -1,14 +1,18 @@
 ============================================================
-DOCTOR RICK 1.0 — by AARPOTECH
-Captain Rick commanding · Stable Build, declared 2026-12-22
+DOCTOR RICK 1 — by AARPOTECH
+Captain Rick commanding · Stable Build 1, declared 2026-12-22
 ============================================================
-SIX INSTRUMENTS · ONE SUITE · $20
+SEVEN INSTRUMENTS · ONE SUITE · $20
   1. Captain Rick's Just Examination — read-only drive diagnosis
   2. The Spin Man — the deep surface exercise pass
   3. Total Defrag — ordered rewrite, hash-verified
   4. The Captain's Updater — app updates, list shown first
   5. The Second in Command — verifiable uninstaller, with receipt
   6. CPU Peak Meter — the whole-system meter
+  7. Diagnostic — the suite's own check, Excel while it runs included
+
+INSTALL FILE — DoctorRick-1.zip: unzip it, double-click
+INSTALL.bat (or python install.py).
 
 PLATFORM LABEL — printed plain, on the Captain's order:
 Runs on today's operating systems — Windows 11, backwards

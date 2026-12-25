@@ -14,16 +14,34 @@ def main():
     try: sys.stdout.reconfigure(encoding="utf-8", errors="replace")
     except AttributeError: pass
     ap = argparse.ArgumentParser(description="The Spin Man — surface exercise pass, by AARPOTECH")
-    ap.add_argument("target")
+    ap.add_argument("target", nargs="?", help="a drive image file, or a live device with --device")
+    ap.add_argument("--diagnose", action="store_true", help="check the instrument and the target, then stop")
     ap.add_argument("--exercise", action="store_true", help="required: actually run the write-verify cycle")
     ap.add_argument("--device", action="store_true", help="target is a live device (root required)")
     ap.add_argument("--block-kb", type=int, default=256)
     a = ap.parse_args()
+    if a.diagnose:
+        print("DIAGNOSTIC — THE SPIN MAN (the write-verify pass)")
+        ok = True
+        if not a.target:
+            print("  target    none given — the house check only")
+        elif a.device:
+            print(f"  target    {a.target} — a live device (root required)")
+        elif not os.path.isfile(a.target):
+            print(f"  target    {a.target} — NOT FOUND (a live device needs --device)"); ok = False
+        else:
+            writable = os.access(a.target, os.W_OK)
+            print(f"  target    {a.target} — {os.path.getsize(a.target)} bytes, "
+                  f"{'writable' if writable else 'NOT WRITABLE'}")
+            ok = ok and writable
+        print(f"  block     {a.block_kb} KB per exercise cycle")
+        print("VERDICT:", "READY — the Spin Man can run with --exercise." if ok else "NOT READY — see above.")
+        return 0 if ok else 2
     if not a.exercise:
         print("THE SPIN MAN: this pass WRITES (your own data, back where it was,")
         print("then verifies). It will not run without --exercise. That is the law.")
         return 2
-    if not os.path.isfile(a.target) and not a.device:
+    if not a.target or (not os.path.isfile(a.target) and not a.device):
         print("THE SPIN MAN: target is not a file; a live device needs --device.")
         return 2
     size = os.path.getsize(a.target) if os.path.isfile(a.target) else 0

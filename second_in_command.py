@@ -15,10 +15,35 @@ def main():
     try: sys.stdout.reconfigure(encoding="utf-8", errors="replace")
     except AttributeError: pass
     ap = argparse.ArgumentParser(description="The Second in Command — verifiable uninstaller, by AARPOTECH")
-    ap.add_argument("target", help="a file/folder path, or with --pip a package name")
+    ap.add_argument("target", nargs="?", help="a file/folder path, or with --pip a package name")
+    ap.add_argument("--diagnose", action="store_true", help="check the instrument and the target, then stop")
     ap.add_argument("--pip", action="store_true")
     ap.add_argument("--execute", action="store_true", help="required: carry out the removal")
     a = ap.parse_args()
+    if a.diagnose:
+        print("DIAGNOSTIC — THE SECOND IN COMMAND (the verifiable uninstaller)")
+        ok = True
+        if a.pip:
+            try:
+                dist = importlib.metadata.distribution(a.target)
+                print(f"  app       {dist.metadata['Name']} {dist.version} aboard")
+            except (importlib.metadata.PackageNotFoundError, TypeError):
+                print(f"  app       {a.target} — NOT ABOARD"); ok = False
+        elif not a.target:
+            print("  target    none given — the house check only")
+        else:
+            p = os.path.abspath(a.target)
+            if not os.path.exists(p):
+                print(f"  target    {p} — NOT FOUND"); ok = False
+            else:
+                kind = "folder" if os.path.isdir(p) else "file"
+                n = sum(len(fs) for _, _, fs in os.walk(p)) if kind == "folder" else 1
+                print(f"  target    {p} — {kind}, {n} file(s)")
+        print("VERDICT:", "READY — the Second in Command can run with --execute." if ok
+              else "NOT READY — see above.")
+        return 0 if ok else 2
+    if not a.target:
+        print("THE SECOND IN COMMAND: nothing there: (none given)"); return 2
     if a.pip:
         try:
             dist = importlib.metadata.distribution(a.target)

@@ -1,15 +1,19 @@
-DOCTOR RICK 1.0 — FULL VERSION, by AARPOTECH — $20  [STABLE BUILD, declared by the Captain 2026-12-22]
-Six instruments under Captain Rick's command:
+DOCTOR RICK 1 — FULL VERSION, by AARPOTECH — $20  [STABLE BUILD — build 1, declared by the Captain 2026-12-22]
+Seven instruments under Captain Rick's command:
   1. Captain Rick's Just Examination — read-only drive diagnosis
   2. The Spin Man — the deep surface exercise pass (write-verify)
   3. Total Defrag — ordered rewrite, hash-verified (spinning disks)
   4. The Captain's Updater — app updates, list first (winget on Windows)
   5. The Second in Command — verifiable uninstaller, with receipt
   6. CPU Peak Meter — whole-system meter on the Captain's rail
+  7. Diagnostic — the suite's own check: instruments, roads, and Excel while it runs
 PLATFORM: Windows 11, backwards compatible to Windows 10.
 Runs anywhere Python 3.10+ runs (python.org or the Microsoft
 Store). Double-click RUN-DOCTOR-RICK.bat, or:
     python doctor_rick.py 1 D:\  (and so on, by number)
+    python doctor_rick.py 7      the Diagnostic (every instrument, plus Excel)
+    python install.py            install the suite (INSTALL.bat on Windows)
+Every instrument takes --diagnose for its own read-only check.
     python doctor_rick.py 3 D:\Data --go   (defrag: rewrite in order,
         hash-verify, put the verified copies back in place; --copy-out
         leaves the original untouched instead)

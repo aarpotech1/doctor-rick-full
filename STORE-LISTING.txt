@@ -1,14 +1,15 @@
-DOCTOR RICK 1.0 — STORE LISTING COPY, ready to paste (Gumroad)
+DOCTOR RICK 1 — STORE LISTING COPY, ready to paste (Gumroad)
 by Richard Dale Medcoff Jr., AARPOTECH · Captain Rick commanding
-Price: $20 · Stable build, declared 2026-12-22
+Price: $20 · Stable build 1, declared 2026-12-22
 
 ------------------------------------------------------------
 TITLE
-DOCTOR RICK 1.0 — Six Instrument Suite for Windows
+DOCTOR RICK 1 — Seven Instrument Suite for Windows
 ------------------------------------------------------------
 SUMMARY (one line under the title)
-A drive doctor, a defrag, an updater, an uninstaller and a system
-meter in one suite. Every instrument prints its law before it acts.
+A drive doctor, a defrag, an updater, an uninstaller, a system
+meter and the suite's own diagnostic in one package. Every
+instrument prints its law before it acts.
 
 ------------------------------------------------------------
 DESCRIPTION
@@ -42,6 +43,12 @@ tool on the rail:
   6. CPU Peak Meter — the whole-system meter on the Captain's rail:
      CPU overall and per core, the clock, RAM, and load.
 
+  7. Diagnostic — the suite's own check. It checks the house,
+     every instrument file, the roads (smartctl, winget, pip),
+     and reads EXCEL WHILE IT IS RUNNING — PID, status, memory,
+     CPU, threads. Every instrument also carries --diagnose for
+     its own read-only check.
+
 Every instrument prints its law before it acts: the Examination
 never writes; the Spin Man refuses without --exercise; Total Defrag
 touches nothing original until every hash stands; the Second in
@@ -61,9 +68,14 @@ gofund.me/7d165f8b — a little donation helps the Captain's medical
 bills. #DontGiveUp #GodIsGood
 ------------------------------------------------------------
 WHAT THE BUYER GETS
-  - The full Doctor Rick 1.0 suite (the six instruments above)
-    as Python source files with the launcher and the labels.
+  - DoctorRick-1.zip — the install file: unzip it and double-click
+    INSTALL.bat (or run python install.py). The installer stands a
+    launcher and verifies every installed file; --uninstall removes
+    it with a receipt.
+  - The full Doctor Rick 1 suite (the seven instruments above) as
+    Python source files with the launcher and the labels.
   - The README-FULL.txt and LABEL.txt, printed with the laws.
+  - The proof battery (test scripts) and the GitHub Actions road.
 
 REQUIREMENTS
   - Windows 10 or 11 (works wherever Python 3.10+ runs).

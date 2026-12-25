@@ -39,16 +39,51 @@ def gather(folder, skip):
     files.sort(); dirs.sort()
     return files, dirs
 
+def diagnose(a):
+    print("DIAGNOSTIC — TOTAL DEFRAG (read-only: nothing is touched)")
+    ok = True
+    dest = folder = ""
+    if not a.folder:
+        print("  folder    none given — the house check only")
+    else:
+        folder = os.path.normpath(os.path.abspath(a.folder))
+        dest = folder + (".defragged" if a.copy_out else ".defrag-staging")
+        if not os.path.isdir(folder):
+            print(f"  folder    {folder} — NOT FOUND"); ok = False
+        else:
+            files, dirs = gather(folder, os.path.abspath(dest))
+            total = sum(s for _, _, s in files)
+            print(f"  folder    {folder} — stands")
+            print(f"  files     {len(files)} files, {total} bytes, {len(dirs)} folder(s)")
+            try:
+                free = shutil.disk_usage(os.path.dirname(folder)).free
+                enough = free >= total
+                print(f"  room      {free} bytes free beside it — {'enough' if enough else 'NOT ENOUGH'}")
+                ok = ok and enough
+            except OSError as e:
+                print(f"  room      could not be read ({e})")
+            if os.path.exists(dest):
+                print(f"  staging   {dest} already stands from an earlier run"); ok = False
+            else:
+                print("  staging   clear")
+    print("VERDICT:", "READY — Total Defrag can run." if ok else "NOT READY — see above.")
+    return 0 if ok else 2
+
 def main():
     try: sys.stdout.reconfigure(encoding="utf-8", errors="replace")
     except AttributeError: pass
     ap = argparse.ArgumentParser(description="Total Defrag — ordered rewrite, verified, by AARPOTECH")
-    ap.add_argument("folder")
+    ap.add_argument("folder", nargs="?", help="the folder to check or rewrite")
+    ap.add_argument("--diagnose", action="store_true", help="check the instrument and the folder, read-only, then stop")
     ap.add_argument("--go", action="store_true", help="required: perform the rewrite")
     ap.add_argument("--copy-out", action="store_true",
                     help="leave the original untouched; keep the verified copies in <folder>.defragged")
     a = ap.parse_args()
     print(LAW)
+    if a.diagnose:
+        return diagnose(a)
+    if not a.folder:
+        print("TOTAL DEFRAG: no folder given."); return 2
     folder = os.path.normpath(os.path.abspath(a.folder))
     if not os.path.isdir(folder):
         print("TOTAL DEFRAG: no such folder."); return 2

@@ -37,14 +37,34 @@ def main():
         r = run("doctor_rick.py")
         ok = r.returncode == 0 and all(k in r.stdout for k in
              ("Just Examination", "Spin Man", "Total Defrag", "Updater",
-              "Second in Command", "CPU Peak Meter"))
-        check("the door lists all six instruments", ok, r.stdout + r.stderr)
+              "Second in Command", "CPU Peak Meter", "Diagnostic"))
+        check("the door lists all seven instruments", ok, r.stdout + r.stderr)
         r = run("doctor_rick.py", "9")
         check("a bad instrument number is refused plainly",
               r.returncode == 2 and "No instrument numbered 9" in r.stdout, r.stdout)
         r = run("doctor_rick.py", "3", tmp)
         check("the door runs an instrument by number",
               r.returncode == 0 and "TOTAL DEFRAG LAW" in r.stdout, r.stdout + r.stderr)
+
+        r = run("diagnose.py")
+        ok = (r.returncode == 0 and "EXCEL" in r.stdout and "READY" in r.stdout
+              and "INSTRUMENTS THAT STAND: 6/6" in r.stdout)
+        check("the Diagnostic checks the house, every instrument and Excel",
+              ok, r.stdout + r.stderr)
+        r = run("doctor_rick.py", "7")
+        check("the door runs the Diagnostic by number",
+              r.returncode == 0 and "DOCTOR RICK — DIAGNOSTIC" in r.stdout, r.stdout + r.stderr)
+
+        for script, args in (("just_examination.py", (img,)),
+                             ("spin_man.py", (img,)),
+                             ("total_defrag.py", (tmp,)),
+                             ("captains_updater.py", ()),
+                             ("second_in_command.py", (img,)),
+                             ("cpu_peak_meter.py", ())):
+            r = run(script, "--diagnose", *args)
+            check(f"{script} gives a read-only diagnostic",
+                  r.returncode == 0 and "DIAGNOSTIC" in r.stdout and "READY" in r.stdout,
+                  r.stdout + r.stderr)
 
         r = run("just_examination.py", img, "--block-kb", "64")
         check("Just Examination scans an image and passes it", r.returncode == 0
@@ -100,6 +120,26 @@ def main():
         ok = r.returncode == 0 and all(k in r.stdout for k in
              ("WHOLE-SYSTEM METER", "CPU", "RAM"))
         check("CPU Peak Meter draws the whole-system rail", ok, r.stdout + r.stderr)
+
+        home = os.path.join(tmp, "Installed")
+        r = run("install.py", "--prefix", home)
+        ok = (r.returncode == 0 and "INSTALLED AND PROVEN" in r.stdout
+              and os.path.isfile(os.path.join(home, "doctor_rick.py"))
+              and os.path.isfile(os.path.join(home, "diagnose.py"))
+              and (os.path.isfile(os.path.join(home, "doctor-rick.bat"))
+                   or os.path.isfile(os.path.join(home, "doctor-rick"))))
+        check("the installer copies the suite and stands the launcher", ok, r.stdout + r.stderr)
+        if ok:
+            r = run(os.path.join(home, "doctor_rick.py"))
+            check("the installed suite runs from its home",
+                  r.returncode == 0 and "Total Defrag" in r.stdout, r.stdout + r.stderr)
+        r = run("install.py", "--uninstall", "--prefix", home)
+        check("the installer uninstalls with a clean receipt",
+              r.returncode == 0 and "CLEAN" in r.stdout and not os.path.exists(home),
+              r.stdout + r.stderr)
+        r = run("install.py", "--uninstall", "--prefix", home)
+        check("a second uninstall refuses plainly",
+              r.returncode == 2 and "no DOCTOR RICK home" in r.stdout, r.stdout)
 
     print(f"PROOF: {passed} passed, {failed} failed")
     print("VERDICT:", "ALL PROVEN." if failed == 0 else "FAILURES STAND — see above.")

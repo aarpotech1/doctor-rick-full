@@ -1,4 +1,4 @@
-name: Doctor Rick — compile and test
+name: Doctor Rick — compile, test and build
 
 on:
   push:
@@ -24,3 +24,48 @@ jobs:
         run: python test_total_defrag.py
       - name: Test every instrument in the suite
         run: python test_doctor_rick_suite.py
+
+  package:
+    needs: compile-and-test
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build the install file — DOCTOR RICK 1
+        run: |
+          mkdir -p stage dist
+          cp doctor_rick.py just_examination.py spin_man.py total_defrag.py \
+             captains_updater.py second_in_command.py cpu_peak_meter.py diagnose.py \
+             install.py INSTALL.bat RUN-DOCTOR-RICK.bat \
+             README.md README-FULL.txt LABEL.txt STORE-LISTING.txt stage/
+          (cd stage && zip -r ../dist/DoctorRick-1.zip .)
+          ls -l dist
+      - uses: actions/upload-artifact@v4
+        with:
+          name: DoctorRick-1
+          path: dist/DoctorRick-1.zip
+      - name: Put DOCTOR RICK 1 up for sale on GitHub
+        if: github.ref == 'refs/heads/main'
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: doctor-rick-1
+          name: DOCTOR RICK 1 — stable build
+          body: |
+            DOCTOR RICK 1 — $20 — the stable build, by AARPOTECH.
+
+            Seven instruments in one suite: Captain Rick's Just Examination,
+            The Spin Man, Total Defrag, The Captain's Updater, The Second in
+            Command, CPU Peak Meter, and the Diagnostic (which also reads a
+            running Excel).
+
+            The install file: DoctorRick-1.zip — unzip it, then
+            double-click INSTALL.bat (or python install.py).
+            Next build stands at DoctorRick-2.zip.
+
+            TESTERS WANTED — free to test: testers can pull the
+            doctor-rick-testers repository, run the suite, and report
+            what they pressed and what happened as an Issue.
+          files: dist/DoctorRick-1.zip
+          make_latest: true
+          fail_on_unmatched_files: true

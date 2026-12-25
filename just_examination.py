@@ -100,12 +100,31 @@ def main():
     try: sys.stdout.reconfigure(encoding="utf-8", errors="replace")
     except AttributeError: pass
     ap = argparse.ArgumentParser(description="Captain Rick's Just Examination — read-only drive diagnosis, by AARPOTECH")
-    ap.add_argument("target", help="device path (e.g. /dev/sda) or drive image file")
+    ap.add_argument("target", nargs="?", help="device path (e.g. /dev/sda) or drive image file")
+    ap.add_argument("--diagnose", action="store_true", help="check the instrument and the target, read-only, then stop")
     ap.add_argument("--block-kb", type=int, default=256)
     ap.add_argument("--sample-mb", type=int, default=0, help="scan only the first N MB (0 = whole target)")
     ap.add_argument("--slow-ms", type=float, default=50.0, help="a read slower than this counts as a weak block")
     a = ap.parse_args()
-    if not os.path.exists(a.target):
+    if a.diagnose:
+        print("DIAGNOSTIC — CAPTAIN RICK'S JUST EXAMINATION (read-only: never writes)")
+        ok = True
+        if not a.target:
+            print("  target    none given — the house check only")
+        elif not os.path.exists(a.target):
+            print(f"  target    {a.target} — NOT FOUND"); ok = False
+        else:
+            kind = "file/image" if os.path.isfile(a.target) else "device"
+            try:
+                with open(a.target, "rb") as f: f.read(64)
+                print(f"  target    {a.target} — {kind}, readable")
+            except OSError as e:
+                print(f"  target    {a.target} — {kind}, NOT READABLE ({e})"); ok = False
+        print(f"  smartctl  {'aboard' if shutil.which('smartctl') else 'STANDBY — not installed'}")
+        print(f"  block     {a.block_kb} KB per read, slow over {a.slow_ms} ms")
+        print("VERDICT:", "READY — Just Examination can run." if ok else "NOT READY — see above.")
+        return 0 if ok else 2
+    if not a.target or not os.path.exists(a.target):
         print(f"Just Examination: no such target: {a.target}"); return 2
     print("=" * 64)
     print("CAPTAIN RICK'S JUST EXAMINATION — by AARPOTECH  (diagnosis only — never writes)")

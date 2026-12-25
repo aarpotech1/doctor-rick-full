@@ -6,7 +6,7 @@ machine's apps through winget (aboard Windows 11 and late
 Windows 10) and updates through it with --apply. Everywhere
 else it watches the machine's Python apps via pip/PyPI.
 The maker's own channel is the only source it trusts."""
-import argparse, json, platform, shutil, subprocess, sys
+import argparse, importlib.util, json, platform, shutil, subprocess, sys
 
 def winget_list():
     r = subprocess.run(["winget", "upgrade", "--include-unknown"],
@@ -24,7 +24,21 @@ def main():
     except AttributeError: pass
     ap = argparse.ArgumentParser(description="The Captain's Updater — list first, then update, by AARPOTECH")
     ap.add_argument("--apply", action="store_true", help="install the updates shown")
+    ap.add_argument("--diagnose", action="store_true", help="check the instrument and the roads, then stop")
     a = ap.parse_args()
+    if a.diagnose:
+        print("DIAGNOSTIC — THE CAPTAIN'S UPDATER (list first; nothing updated here)")
+        win = platform.system() == "Windows"
+        winget = shutil.which("winget")
+        pip_ok = importlib.util.find_spec("pip") is not None
+        print(f"  platform  {platform.system()} {platform.release()}")
+        print(f"  winget    {'aboard' if winget else 'not on this machine'}"
+              + (" — the Windows road" if win else ""))
+        print(f"  pip       {'aboard' if pip_ok else 'NOT ABOARD'}")
+        road = (win and winget) or pip_ok
+        print("VERDICT:", "READY — the Updater can list its apps." if road
+              else "NOT READY — neither winget nor pip is aboard.")
+        return 0 if road else 2
     if platform.system() == "Windows" and shutil.which("winget"):
         lines = winget_list()
         print("THE CAPTAIN'S UPDATER (Windows / winget):")

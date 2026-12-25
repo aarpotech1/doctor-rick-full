@@ -47,8 +47,34 @@ def read():
         lines.append("LOAD     hidden by this house — named, not invented")
     return "\n".join(lines)
 
+def diagnose():
+    print("DIAGNOSTIC — CPU PEAK METER (read-only: nothing is touched)")
+    ok = True
+    print(f"  psutil    aboard {psutil.__version__}")
+    print(f"  cores     {psutil.cpu_count() or 'hidden'}")
+    try:
+        print("  clock     " + ("readable" if psutil.cpu_freq() else "STANDBY — hidden by this house"))
+    except Exception:
+        print("  clock     STANDBY — hidden by this house")
+    try:
+        vm = psutil.virtual_memory()
+        print(f"  memory    readable — {vm.total / 1e9:.1f} GB aboard")
+    except Exception as e:
+        ok = False
+        print(f"  memory    NOT READABLE ({e})")
+    try:
+        import os
+        os.getloadavg()
+        print("  load      readable")
+    except (OSError, AttributeError):
+        print("  load      STANDBY — hidden by this house")
+    print("VERDICT:", "READY — the meter can read." if ok else "NOT READY — see above.")
+    return 0 if ok else 2
+
 if __name__ == "__main__":
     import sys
     try: sys.stdout.reconfigure(encoding="utf-8", errors="replace")
     except AttributeError: pass
+    if "--diagnose" in sys.argv:
+        sys.exit(diagnose())
     print(read())
