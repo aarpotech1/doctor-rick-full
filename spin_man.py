@@ -11,6 +11,8 @@ the Captain's word on the day is the law."""
 import argparse, hashlib, os, sys, time
 
 def main():
+    try: sys.stdout.reconfigure(encoding="utf-8", errors="replace")
+    except AttributeError: pass
     ap = argparse.ArgumentParser(description="The Spin Man — surface exercise pass, by AARPOTECH")
     ap.add_argument("target")
     ap.add_argument("--exercise", action="store_true", help="required: actually run the write-verify cycle")

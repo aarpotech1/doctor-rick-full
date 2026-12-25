@@ -16,7 +16,8 @@ def check(name, ok, detail=""):
 
 def run(script, *args, timeout=600):
     return subprocess.run([sys.executable, os.path.join(HERE, script)] + list(args),
-                          capture_output=True, text=True, timeout=timeout)
+                          capture_output=True, text=True, encoding="utf-8",
+                          errors="replace", timeout=timeout)
 
 def sha_file(p):
     h = hashlib.sha256()
@@ -24,6 +25,8 @@ def sha_file(p):
     return h.hexdigest()
 
 def main():
+    try: sys.stdout.reconfigure(encoding="utf-8", errors="replace")
+    except AttributeError: pass
     with tempfile.TemporaryDirectory() as tmp:
         img = os.path.join(tmp, "drive.img")
         with open(img, "wb") as f: f.write(bytes(range(256)) * 2048)   # 512 KB image

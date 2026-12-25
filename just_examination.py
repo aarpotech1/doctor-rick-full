@@ -97,6 +97,8 @@ def scan(target, block_kb, sample_mb, slow_ms):
     }
 
 def main():
+    try: sys.stdout.reconfigure(encoding="utf-8", errors="replace")
+    except AttributeError: pass
     ap = argparse.ArgumentParser(description="Captain Rick's Just Examination — read-only drive diagnosis, by AARPOTECH")
     ap.add_argument("target", help="device path (e.g. /dev/sda) or drive image file")
     ap.add_argument("--block-kb", type=int, default=256)

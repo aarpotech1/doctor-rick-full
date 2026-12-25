@@ -15,7 +15,8 @@ def check(name, ok, detail=""):
         failed += 1; print(f"  FAIL  {name}" + (f" — {detail}" if detail else ""))
 
 def run(*args):
-    return subprocess.run([sys.executable, TOOL] + list(args), capture_output=True, text=True)
+    return subprocess.run([sys.executable, TOOL] + list(args),
+                          capture_output=True, text=True, encoding="utf-8", errors="replace")
 
 def snap(folder):
     """Every file's hash by relative path, and every empty folder named."""
@@ -39,6 +40,8 @@ def make_tree(folder):
     with open(os.path.join(folder, "sub", "deep", "d.txt"), "w") as f: f.write("delta\n")
 
 def main():
+    try: sys.stdout.reconfigure(encoding="utf-8", errors="replace")
+    except AttributeError: pass
     with tempfile.TemporaryDirectory() as tmp:
         src = os.path.join(tmp, "Data")
         make_tree(src)

@@ -12,6 +12,8 @@ def sweep_path(p):
     return os.path.exists(p)
 
 def main():
+    try: sys.stdout.reconfigure(encoding="utf-8", errors="replace")
+    except AttributeError: pass
     ap = argparse.ArgumentParser(description="The Second in Command — verifiable uninstaller, by AARPOTECH")
     ap.add_argument("target", help="a file/folder path, or with --pip a package name")
     ap.add_argument("--pip", action="store_true")

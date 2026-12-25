@@ -40,6 +40,8 @@ def gather(folder, skip):
     return files, dirs
 
 def main():
+    try: sys.stdout.reconfigure(encoding="utf-8", errors="replace")
+    except AttributeError: pass
     ap = argparse.ArgumentParser(description="Total Defrag — ordered rewrite, verified, by AARPOTECH")
     ap.add_argument("folder")
     ap.add_argument("--go", action="store_true", help="required: perform the rewrite")

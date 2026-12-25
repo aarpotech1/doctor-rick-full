@@ -20,6 +20,8 @@ def pip_outdated():
     return json.loads(r.stdout or "[]")
 
 def main():
+    try: sys.stdout.reconfigure(encoding="utf-8", errors="replace")
+    except AttributeError: pass
     ap = argparse.ArgumentParser(description="The Captain's Updater — list first, then update, by AARPOTECH")
     ap.add_argument("--apply", action="store_true", help="install the updates shown")
     a = ap.parse_args()

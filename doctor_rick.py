@@ -13,6 +13,8 @@ TOOLS = [
     ("6", "CPU Peak Meter", "cpu_peak_meter.py", "the whole-system meter on the Captain's rail"),
 ]
 def main():
+    try: sys.stdout.reconfigure(encoding="utf-8", errors="replace")
+    except AttributeError: pass
     print("=" * 60)
     print("DOCTOR RICK — by AARPOTECH · Captain Rick commanding")
     print("=" * 60)

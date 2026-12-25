@@ -1,0 +1,74 @@
+DOCTOR RICK 1.0 — STORE LISTING COPY, ready to paste (Gumroad)
+by Richard Dale Medcoff Jr., AARPOTECH · Captain Rick commanding
+Price: $20 · Stable build, declared 2026-12-22
+
+------------------------------------------------------------
+TITLE
+DOCTOR RICK 1.0 — Six Instrument Suite for Windows
+------------------------------------------------------------
+SUMMARY (one line under the title)
+A drive doctor, a defrag, an updater, an uninstaller and a system
+meter in one suite. Every instrument prints its law before it acts.
+
+------------------------------------------------------------
+DESCRIPTION
+Six instruments under Captain Rick's command — one door, every
+tool on the rail:
+
+  1. Captain Rick's Just Examination — read-only drive diagnosis.
+     Reads drive or image block by block, times every read, maps
+     the weak and unreadable blocks, and gives a plain verdict.
+     It never writes to the target.
+
+  2. The Spin Man — the deep surface exercise pass. Reads every
+     block, writes the same data back, reads it again and checks
+     the hash. A block that can't hold its own data is named.
+
+  3. Total Defrag — the ordered rewrite for spinning disks. It
+     rewrites a folder's files in order, hash-verifies every one,
+     and only once every hash stands puts the verified copies back
+     in place — so the files sit contiguous again. Nothing original
+     is touched before every hash is proven. (--copy-out leaves the
+     original untouched and stands the verified copies beside it.)
+
+  4. The Captain's Updater — app updates, list first, nothing in
+     the dark. Watches the machine's apps through winget on
+     Windows 10/11 and through pip/PyPI elsewhere.
+
+  5. The Second in Command — the verifiable uninstaller. Carries
+     out the removal order, sweeps the ground, and issues a receipt:
+     what was removed and what was left behind.
+
+  6. CPU Peak Meter — the whole-system meter on the Captain's rail:
+     CPU overall and per core, the clock, RAM, and load.
+
+Every instrument prints its law before it acts: the Examination
+never writes; the Spin Man refuses without --exercise; Total Defrag
+touches nothing original until every hash stands; the Second in
+Command refuses without --execute; the Updater lists before it
+touches.
+
+PLATFORM: Windows 11, backwards compatible to Windows 10. Runs
+anywhere Python 3.10+ runs. The CPU Peak Meter also uses the
+free psutil package (pip install psutil). Download the repository
+files, double-click RUN-DOCTOR-RICK.bat, or run:
+    python doctor_rick.py 1 D:\  (and so on, by number)
+
+Stable build, declared by the Captain 2026-12-22. All sales final.
+
+Donations, if the suite earned one: PayPal rmetcough@gmail.com ·
+gofund.me/7d165f8b — a little donation helps the Captain's medical
+bills. #DontGiveUp #GodIsGood
+------------------------------------------------------------
+WHAT THE BUYER GETS
+  - The full Doctor Rick 1.0 suite (the six instruments above)
+    as Python source files with the launcher and the labels.
+  - The README-FULL.txt and LABEL.txt, printed with the laws.
+
+REQUIREMENTS
+  - Windows 10 or 11 (works wherever Python 3.10+ runs).
+  - Python 3 (python.org or the Microsoft Store).
+  - psutil, for the CPU Peak Meter only.
+  - smartmontools (optional): SMART health counters in the
+    Examination ride aboard when it is installed; without it
+    the Examination prints SMART: STANDBY and says so.
