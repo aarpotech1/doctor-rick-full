@@ -1,6 +1,10 @@
-DOCTOR RICK 1 — STORE LISTING COPY, ready to paste (Gumroad)
+DOCTOR RICK 1 — STORE LISTING COPY, ready to paste (Gumroad or Shopify)
 by Richard Dale Medcoff Jr., AARPOTECH · Captain Rick commanding
 Price: $20 · Stable build 1, declared 2026-12-22
+
+SHOPIFY: import shopify-products.csv (Products → Import), attach
+DoctorRick-1.zip as the digital download (the free Shopify Digital
+Downloads app), and the listing stands.
 
 ------------------------------------------------------------
 TITLE
