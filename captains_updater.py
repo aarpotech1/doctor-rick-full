@@ -39,13 +39,16 @@ def main():
         return 0
     print(f"THE CAPTAIN'S UPDATER: {len(rows)} app(s) behind:")
     for r in rows:
-        print(f"  {r['name']}: {r['version']} aboard -> {r['latest']} ashore")
+        current = r.get("version", "?")
+        latest = r.get("latest") or r.get("latest_version") or "?"
+        print(f"  {r.get('name', '?')}: {current} aboard -> {latest} ashore")
     if not a.apply:
         print("List only — nothing updated. Add --apply and the Captain's Updater brings them current.")
         return 0
     for r in rows:
-        print(f"Updating {r['name']} ...")
-        subprocess.run([sys.executable, "-m", "pip", "install", "--upgrade", r["name"]],
+        name = r.get("name", "")
+        print(f"Updating {name} ...")
+        subprocess.run([sys.executable, "-m", "pip", "install", "--upgrade", name],
                        capture_output=True, text=True, timeout=600)
     left = pip_outdated()
     print(f"RECEIPT: {len(rows) - len(left)}/{len(rows)} updated; {len(left)} still behind.")
