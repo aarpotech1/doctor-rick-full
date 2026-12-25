@@ -76,6 +76,13 @@ Donations, if the suite earned one: PayPal rmetcough@gmail.com ·
 gofund.me/7d165f8b — a little donation helps the Captain's medical
 bills. #DontGiveUp #GodIsGood
 ------------------------------------------------------------
+CONTACT AND ORDERS
+  Orders and receipts: Shopify emails every order automatically to
+  the email on the Shopify account — set it under Settings →
+  Store details, and keep "Order notifications" on there.
+  Customer questions: rmetcough@gmail.com (print it on the listing
+  as the support contact).
+------------------------------------------------------------
 WHAT THE BUYER GETS
   - DoctorRick-1.zip — the install file: unzip it and double-click
     INSTALL.bat (or run python install.py). The installer stands a
