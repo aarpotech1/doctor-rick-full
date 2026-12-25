@@ -11,15 +11,10 @@ original is never touched, and the verified copies stand beside
 it in <folder>.defragged. The receipt shows both columns.
 On its face it says the other truth too: an SSD gains nothing
 from defrag and loses life — point this at a spinning disk."""
-import argparse, hashlib, os, shutil, sys
+import argparse, os, shutil, sys
+import transfer as xfer
 
 LAW = "TOTAL DEFRAG LAW: nothing original is touched until every hash stands."
-
-def sha(p):
-    h = hashlib.sha256()
-    with open(p, "rb") as f:
-        for chunk in iter(lambda: f.read(1 << 20), b""): h.update(chunk)
-    return h.hexdigest()
 
 def gather(folder, skip):
     """Every file under folder, sorted, and every folder under it —
@@ -58,7 +53,7 @@ def diagnose(a):
             print(f"  folder    {folder} — stands")
             print(f"  files     {len(files)} files, {total} bytes, {len(dirs)} folder(s)")
             try:
-                free = shutil.disk_usage(os.path.dirname(folder)).free
+                free = xfer.free_space_beside(os.path.dirname(folder))
                 enough = free >= total
                 print(f"  room      {free} bytes free beside it — {'enough' if enough else 'NOT ENOUGH'}")
                 ok = ok and enough
@@ -109,7 +104,7 @@ def main():
         print(f"TOTAL DEFRAG: {dest} already stands from an earlier run.")
         print("Move or delete it, then run again — nothing was touched."); return 2
     try:
-        free = shutil.disk_usage(os.path.dirname(dest)).free
+        free = xfer.free_space_beside(os.path.dirname(dest))
         if free < total:
             print(f"TOTAL DEFRAG: not enough room: need {total} bytes, {free} free beside {folder}.")
             print("Nothing was touched."); return 2
@@ -125,12 +120,9 @@ def main():
         d = os.path.join(dest, rel)
         try:
             os.makedirs(os.path.dirname(d), exist_ok=True)
-            shutil.copyfile(p, d)
-            ok = sha(p) == sha(d)
+            ok, why = xfer.copy_verified(p, d)
         except OSError as e:
             ok, why = False, str(e)
-        else:
-            why = "HASH MISMATCH"
         if ok:
             good.append((rel, p, d))
             print(f"  [{i}/{len(files)}] {rel} — verified")

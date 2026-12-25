@@ -149,6 +149,17 @@ def main():
                 dummy.wait()
             dummy.stdout.close()
 
+        if HERE not in sys.path: sys.path.insert(0, HERE)
+        import transfer
+        tsrc = os.path.join(tmp, "transfer-src.bin")
+        tdst = os.path.join(tmp, "transfer-dst.bin")
+        with open(tsrc, "wb") as f: f.write(bytes(range(256)) * 512)
+        ok, why = transfer.copy_verified(tsrc, tdst)
+        check("transfer copies a file verified end to end",
+              ok and transfer.sha256_file(tsrc) == transfer.sha256_file(tdst), why)
+        ok, why = transfer.copy_verified(os.path.join(tmp, "missing.bin"), tdst)
+        check("transfer reports a missing source plainly", (not ok) and bool(why), why)
+
         home = os.path.join(tmp, "Installed")
         r = run("install.py", "--prefix", home)
         ok = (r.returncode == 0 and "INSTALLED AND PROVEN" in r.stdout
