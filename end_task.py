@@ -6,7 +6,7 @@ Captain's word so a task — a defrag, a copy — is not left locked.
 It demands --execute; without it, the order is printed and nothing
 is touched. The receipt names every program that was ended, every
 one that refused, and the verdict."""
-import argparse, os, sys
+import argparse, os, sys, time
 
 def aboard():
     try:
@@ -29,16 +29,27 @@ def holders(psutil, path):
             continue
     return hits
 
+def alive(psutil, pid):
+    """A program is alive when it stands and is not a zombie."""
+    try:
+        proc = psutil.Process(pid)
+        return proc.is_running() and proc.status() != psutil.STATUS_ZOMBIE
+    except psutil.NoSuchProcess:
+        return False
+
 def end_one(psutil, p):
     try:
         p.terminate()
-        p.wait(timeout=5)
-    except psutil.TimeoutExpired:
-        try: p.kill()
-        except (psutil.NoSuchProcess, psutil.AccessDenied): pass
+        for _ in range(50):
+            if not alive(psutil, p.pid): return True
+            time.sleep(0.1)
+        p.kill()
+        for _ in range(20):
+            if not alive(psutil, p.pid): return True
+            time.sleep(0.1)
     except (psutil.NoSuchProcess, psutil.AccessDenied):
         pass
-    return not psutil.pid_exists(p.pid)
+    return not alive(psutil, p.pid)
 
 def diagnose(a):
     print("DIAGNOSTIC — END TASK (read-only: nothing is ended here)")
