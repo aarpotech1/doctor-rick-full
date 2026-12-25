@@ -27,4 +27,5 @@ before it touches. Diagnosis follows the published-standard
 checklist; sanitization, when needed, follows the published
 DoD 5220.22-M tradition and is a separate operation.
 Donations: PayPal rmetcough@gmail.com · gofund.me/7d165f8b
+License: LICENSE.txt — the AARPOTECH attribution license ("Doctor Rick, by Richard Dale Medcoff Jr., AARPOTECH").
 All sales final. #Aarpotech1Deals #DontGiveUp #GodIsGood
