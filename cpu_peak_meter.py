@@ -24,7 +24,10 @@ def rail(pct, width=30):
 def read():
     cpu = psutil.cpu_percent(interval=0.4)
     per = psutil.cpu_percent(interval=None, percpu=True)
-    freq = psutil.cpu_freq()
+    try:
+        freq = psutil.cpu_freq()
+    except Exception:
+        freq = None
     vm = psutil.virtual_memory()
     lines = ["WHOLE-SYSTEM METER"]
     lines.append(f"CPU      {rail(cpu)} {cpu:.1f}%")
@@ -40,8 +43,8 @@ def read():
         import os
         la = os.getloadavg()
         lines.append(f"LOAD     1m {la[0]:.2f} · 5m {la[1]:.2f} · 15m {la[2]:.2f}")
-    except OSError:
-        pass
+    except (OSError, AttributeError):
+        lines.append("LOAD     hidden by this house — named, not invented")
     return "\n".join(lines)
 
 if __name__ == "__main__":

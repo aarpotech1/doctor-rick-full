@@ -2,11 +2,18 @@
 """TOTAL DEFRAG — by AARPOTECH (Doctor Rick suite).
 Spinning disks only. It takes a folder whose files are scattered
 and rewrites them, one by one, in order, into a fresh unbroken
-home — then verifies every file's hash against the original.
-The original is never touched; the receipt shows both columns.
+home — then verifies every file's hash against the original — and
+only once every hash stands does it put the verified copies back
+in their places, in that same order, so the folder's files sit
+contiguous on the disk. Nothing original is touched until every
+hash stands. The copy-out road is kept too (--copy-out): the
+original is never touched, and the verified copies stand beside
+it in <folder>.defragged. The receipt shows both columns.
 On its face it says the other truth too: an SSD gains nothing
 from defrag and loses life — point this at a spinning disk."""
 import argparse, hashlib, os, shutil, sys
+
+LAW = "TOTAL DEFRAG LAW: nothing original is touched until every hash stands."
 
 def sha(p):
     h = hashlib.sha256()
@@ -14,36 +21,106 @@ def sha(p):
         for chunk in iter(lambda: f.read(1 << 20), b""): h.update(chunk)
     return h.hexdigest()
 
+def gather(folder, skip):
+    """Every file under folder, sorted, and every folder under it —
+    empty folders kept. The staging folder itself is never walked."""
+    files, dirs = [], []
+    for root, names, fnames in os.walk(folder):
+        keep = []
+        for nm in sorted(names):
+            p = os.path.join(root, nm)
+            if os.path.abspath(p) == skip: continue
+            keep.append(nm)
+            dirs.append(os.path.relpath(p, folder))
+        names[:] = keep
+        for nm in sorted(fnames):
+            p = os.path.join(root, nm)
+            files.append((os.path.relpath(p, folder), p, os.path.getsize(p)))
+    files.sort(); dirs.sort()
+    return files, dirs
+
 def main():
     ap = argparse.ArgumentParser(description="Total Defrag — ordered rewrite, verified, by AARPOTECH")
     ap.add_argument("folder")
     ap.add_argument("--go", action="store_true", help="required: perform the rewrite")
+    ap.add_argument("--copy-out", action="store_true",
+                    help="leave the original untouched; keep the verified copies in <folder>.defragged")
     a = ap.parse_args()
-    if not os.path.isdir(a.folder):
+    print(LAW)
+    folder = os.path.normpath(os.path.abspath(a.folder))
+    if not os.path.isdir(folder):
         print("TOTAL DEFRAG: no such folder."); return 2
-    files = []
-    for root, _, names in os.walk(a.folder):
-        for nm in sorted(names):
-            p = os.path.join(root, nm)
-            files.append((os.path.relpath(p, a.folder), p, os.path.getsize(p)))
+    dest = folder + (".defragged" if a.copy_out else ".defrag-staging")
+    files, dirs = gather(folder, os.path.abspath(dest))
     total = sum(s for _, _, s in files)
-    print(f"TOTAL DEFRAG: {len(files)} files, {total} bytes in {a.folder}")
+    print(f"TOTAL DEFRAG: {len(files)} files, {total} bytes in {folder}")
+    if not files:
+        print("TOTAL DEFRAG: no files here — nothing to do."); return 0
     if not a.go:
-        print("Report only. Add --go and it rewrites them in order into")
-        print(f"{a.folder}.defragged and verifies every hash. Original untouched.")
+        print("Report only. Add --go and it rewrites them in order, hash-verified,")
+        print(f"and puts the verified copies back in place in {folder}.")
+        print("Nothing original is touched until every hash stands.")
+        print(f"(--copy-out leaves the original untouched and stands the copies in {dest}.)")
         return 0
-    dest = a.folder.rstrip("/") + ".defragged"
-    os.makedirs(dest, exist_ok=True)
-    good = 0
-    for rel, p, _ in files:
+    if os.path.exists(dest):
+        print(f"TOTAL DEFRAG: {dest} already stands from an earlier run.")
+        print("Move or delete it, then run again — nothing was touched."); return 2
+    try:
+        free = shutil.disk_usage(os.path.dirname(dest)).free
+        if free < total:
+            print(f"TOTAL DEFRAG: not enough room: need {total} bytes, {free} free beside {folder}.")
+            print("Nothing was touched."); return 2
+    except OSError as e:
+        print(f"TOTAL DEFRAG: could not read free space ({e}) — going on without the check.")
+    try:
+        os.makedirs(dest, exist_ok=True)
+        for rel in dirs: os.makedirs(os.path.join(dest, rel), exist_ok=True)
+    except OSError as e:
+        print(f"TOTAL DEFRAG: could not make {dest} ({e}) — nothing was touched."); return 2
+    good, bad = [], []
+    for i, (rel, p, _) in enumerate(files, 1):
         d = os.path.join(dest, rel)
-        os.makedirs(os.path.dirname(d), exist_ok=True)
-        shutil.copyfile(p, d)
-        if sha(p) == sha(d): good += 1
-        else: print(f"  HASH MISMATCH: {rel}")
-    print(f"RECEIPT: {good}/{len(files)} files rewritten in order and verified in {dest}")
-    print("VERDICT:", "DEFRAGGED AND PROVEN." if good == len(files) else "MISMATCHES FOUND — see above.")
-    return 0 if good == len(files) else 1
+        try:
+            os.makedirs(os.path.dirname(d), exist_ok=True)
+            shutil.copyfile(p, d)
+            ok = sha(p) == sha(d)
+        except OSError as e:
+            ok, why = False, str(e)
+        else:
+            why = "HASH MISMATCH"
+        if ok:
+            good.append((rel, p, d))
+            print(f"  [{i}/{len(files)}] {rel} — verified")
+        else:
+            bad.append((rel, why))
+            print(f"  [{i}/{len(files)}] {rel} — FAILED: {why}")
+    if bad:
+        print(f"RECEIPT: {len(good)}/{len(files)} files rewritten in order and verified in {dest}")
+        for rel, why in bad: print(f"  FAILED: {rel} — {why}")
+        print("VERDICT: FAILED — originals untouched; the verified copies stand in", dest)
+        return 1
+    if a.copy_out:
+        print(f"RECEIPT: {len(good)}/{len(files)} files rewritten in order and verified in {dest}")
+        print("VERDICT: DEFRAGGED AND PROVEN. Original untouched; verified copies in", dest)
+        return 0
+    stuck = []
+    for i, (rel, p, d) in enumerate(good, 1):
+        try:
+            os.replace(d, p)
+        except OSError as e:
+            stuck.append((rel, str(e)))
+            print(f"  [{i}/{len(good)}] {rel} — could not put back: {e}")
+    if stuck:
+        print(f"RECEIPT: {len(good)-len(stuck)}/{len(files)} files put back in place in order;"
+              f" the rest stand verified in {dest}")
+        for rel, why in stuck: print(f"  LEFT IN STAGING: {rel} — {why}")
+        print("VERDICT: PARTIAL — the files left in staging are the verified copies; nothing is lost.")
+        return 1
+    shutil.rmtree(dest, ignore_errors=True)
+    print(f"RECEIPT: {len(files)}/{len(files)} files rewritten in order, hash-verified,"
+          " and put back in place.")
+    print("VERDICT: DEFRAGGED AND PROVEN.")
+    return 0
 
 if __name__ == "__main__":
     sys.exit(main())
