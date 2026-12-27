@@ -10,6 +10,7 @@ listed first; --apply --drivers installs what was listed, through
 the same Windows Update road, and prints the receipt. The maker's
 own channel is the only source it trusts."""
 import argparse, importlib.util, json, platform, shutil, subprocess, sys
+import meter as mt
 
 WUA_SEARCH = (
     "$s = New-Object -ComObject Microsoft.Update.Session; "
@@ -159,6 +160,7 @@ def main():
     ap.add_argument("--apply", action="store_true", help="install the updates shown")
     ap.add_argument("--drivers", action="store_true", help="check for driver updates through Windows Update")
     ap.add_argument("--diagnose", action="store_true", help="check the instrument and the roads, then stop")
+    mt.add_flag(ap)
     a = ap.parse_args()
     if a.diagnose:
         print("DIAGNOSTIC — THE CAPTAIN'S UPDATER (list first; nothing updated here)")
@@ -196,7 +198,10 @@ def main():
         print("THE CAPTAIN'S UPDATER (Windows / winget):")
         print("\n".join(lines) if lines else "  All apps current.")
         if a.apply:
+            run_meter = mt.Meter("UPDATER", 1, enabled=a.meter)
+            run_meter.show("winget upgrade --all")
             subprocess.run(["winget", "upgrade", "--all", "--include-unknown"], timeout=1800)
+            run_meter.close("done")
             print("RECEIPT: winget upgrade --all completed.")
         else:
             print("List only — nothing updated. Add --apply to bring them current.")
@@ -213,11 +218,14 @@ def main():
     if not a.apply:
         print("List only — nothing updated. Add --apply and the Captain's Updater brings them current.")
         return 0
+    run_meter = mt.Meter("UPDATER", len(rows), enabled=a.meter)
     for r in rows:
         name = r.get("name", "")
         print(f"Updating {name} ...")
         subprocess.run([sys.executable, "-m", "pip", "install", "--upgrade", name],
                        capture_output=True, text=True, timeout=600)
+        run_meter.step(1, name)
+    run_meter.close()
     left = pip_outdated()
     print(f"RECEIPT: {len(rows) - len(left)}/{len(rows)} updated; {len(left)} still behind.")
     return 0 if not left else 1

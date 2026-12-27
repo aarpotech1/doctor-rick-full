@@ -16,6 +16,9 @@ Store). Double-click RUN-DOCTOR-RICK.bat, or:
     python doctor_rick.py 4 --drivers   driver updates offered by Windows Update (list first)
     python install.py            install the suite (INSTALL.bat on Windows)
 Every instrument takes --diagnose for its own read-only check.
+Every running instrument wears a progress meter on the console — the
+rail, the percent, the count and the pace; --no-meter hides it, and
+--meter brings it on even when the output is piped.
     python doctor_rick.py 3 D:\Data --go   (defrag: rewrite in order,
         hash-verify, put the verified copies back in place; --copy-out
         leaves the original untouched instead)

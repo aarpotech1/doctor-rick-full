@@ -7,6 +7,7 @@ It demands --execute; without it, the order is printed and nothing
 is touched. The receipt names every program that was ended, every
 one that refused, and the verdict."""
 import argparse, os, sys, time
+import meter as mt
 
 def aboard():
     try:
@@ -84,6 +85,7 @@ def main():
     ap.add_argument("--pid", type=int, help="end the program with this pid")
     ap.add_argument("--execute", action="store_true", help="required: actually end the program")
     ap.add_argument("--diagnose", action="store_true", help="check the instrument, then stop")
+    mt.add_flag(ap)
     a = ap.parse_args()
     if a.diagnose:
         return diagnose(a)
@@ -127,10 +129,13 @@ def main():
     if not a.execute:
         print("Awaiting --execute. Nothing ended."); return 0
     ended, stuck = 0, []
+    run_meter = mt.Meter("END TASK", len(targets), enabled=a.meter)
     for p in targets:
         name = p.info.get("name") or "?"
         if end_one(psutil, p): ended += 1
         else: stuck.append((name, p.pid))
+        run_meter.step(1, name)
+    run_meter.close()
     print(f"RECEIPT: {ended}/{len(targets)} program(s) ended; ground swept")
     for name, pid in stuck: print(f"  STILL RUNNING: {name} (pid {pid})")
     print("VERDICT:", "CLEAN — verified ended." if not stuck else "LEFTOVERS FOUND — see above.")

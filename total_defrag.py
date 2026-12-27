@@ -13,6 +13,7 @@ On its face it says the other truth too: an SSD gains nothing
 from defrag and loses life — point this at a spinning disk."""
 import argparse, os, shutil, sys
 import transfer as xfer
+import meter as mt
 
 LAW = "TOTAL DEFRAG LAW: nothing original is touched until every hash stands."
 
@@ -79,6 +80,7 @@ def main():
     ap.add_argument("--go", action="store_true", help="required: perform the rewrite")
     ap.add_argument("--copy-out", action="store_true",
                     help="leave the original untouched; keep the verified copies in <folder>.defragged")
+    mt.add_flag(ap)
     a = ap.parse_args()
     print(LAW)
     if a.diagnose:
@@ -116,7 +118,8 @@ def main():
     except OSError as e:
         print(f"TOTAL DEFRAG: could not make {dest} ({e}) — nothing was touched."); return 2
     good, bad = [], []
-    for i, (rel, p, _) in enumerate(files, 1):
+    run_meter = mt.Meter("TOTAL DEFRAG", total or len(files), enabled=a.meter)
+    for i, (rel, p, size) in enumerate(files, 1):
         d = os.path.join(dest, rel)
         try:
             os.makedirs(os.path.dirname(d), exist_ok=True)
@@ -130,6 +133,8 @@ def main():
             bad.append((rel, why))
             print(f"  [{i}/{len(files)}] {rel} — FAILED: {why}")
             print(f"  TASK: end the program locking it — python end_task.py --file \"{p}\" --execute")
+        run_meter.step(size if total else 1, rel)
+    run_meter.close()
     if bad:
         print(f"RECEIPT: {len(good)}/{len(files)} files rewritten in order and verified in {dest}")
         for rel, why in bad: print(f"  FAILED: {rel} — {why}")
@@ -140,12 +145,15 @@ def main():
         print("VERDICT: DEFRAGGED AND PROVEN. Original untouched; verified copies in", dest)
         return 0
     stuck = []
+    back_meter = mt.Meter("PUT BACK", len(good), enabled=a.meter)
     for i, (rel, p, d) in enumerate(good, 1):
         try:
             os.replace(d, p)
         except OSError as e:
             stuck.append((rel, str(e)))
             print(f"  [{i}/{len(good)}] {rel} — could not put back: {e}")
+        back_meter.step(1, rel)
+    back_meter.close()
     if stuck:
         print(f"RECEIPT: {len(good)-len(stuck)}/{len(files)} files put back in place in order;"
               f" the rest stand verified in {dest}")

@@ -49,7 +49,7 @@ def smart_section(target):
     except Exception as e:
         return [f"SMART: STANDBY — smartctl could not read it ({e.__class__.__name__})"]
 
-def scan(target, block_kb, sample_mb, slow_ms):
+def scan(target, block_kb, sample_mb, slow_ms, progress=True):
     size = os.path.getsize(target) if os.path.isfile(target) else None
     if size is None:
         try:
@@ -79,10 +79,10 @@ def scan(target, block_kb, sample_mb, slow_ms):
             ms = (time.time() - s) * 1000
             if ms > slow_ms:
                 slow.append((off, round(ms, 1)))
-            if i % 64 == 0 or i == total_blocks - 1:
+            if progress and (i % 64 == 0 or i == total_blocks - 1):
                 print(f"\r  {rail(i + 1, total_blocks)} {i + 1}/{total_blocks} blocks",
                       end="", flush=True)
-    print()
+    if progress: print()
     elapsed = time.time() - t0
     if failed:
         verdict = "FAILING — unreadable blocks found. Back up what you can, now."
@@ -105,6 +105,8 @@ def main():
     ap.add_argument("--block-kb", type=int, default=256)
     ap.add_argument("--sample-mb", type=int, default=0, help="scan only the first N MB (0 = whole target)")
     ap.add_argument("--slow-ms", type=float, default=50.0, help="a read slower than this counts as a weak block")
+    ap.add_argument("--meter", dest="meter", action="store_true", default=None, help="show the scan meter even when the output is piped")
+    ap.add_argument("--no-meter", dest="meter", action="store_false", help="hide the scan meter")
     a = ap.parse_args()
     if a.diagnose:
         print("DIAGNOSTIC — CAPTAIN RICK'S JUST EXAMINATION (read-only: never writes)")
@@ -141,7 +143,8 @@ def main():
     for ln in smart_section(a.target): print(ln)
     print(f"Scanning read-only, {a.block_kb} KB blocks"
           + (f", first {a.sample_mb} MB" if a.sample_mb else ", whole target") + " ...")
-    r = scan(a.target, a.block_kb, a.sample_mb, a.slow_ms)
+    r = scan(a.target, a.block_kb, a.sample_mb, a.slow_ms,
+             progress=sys.stdout.isatty() if a.meter is None else a.meter)
     print(f"Scanned {fmt_bytes(r['scanned'])} of {fmt_bytes(r['size'])} in {r['elapsed']:.1f}s "
           f"({r['blocks']} blocks)")
     print(f"Weak (slow) blocks: {len(r['slow'])}"

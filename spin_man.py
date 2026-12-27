@@ -9,6 +9,7 @@ what it will do before it does it. Image files are its home
 ground; a live device demands --device and root, and even then
 the Captain's word on the day is the law."""
 import argparse, hashlib, os, sys, time
+import meter as mt
 
 def main():
     try: sys.stdout.reconfigure(encoding="utf-8", errors="replace")
@@ -19,6 +20,7 @@ def main():
     ap.add_argument("--exercise", action="store_true", help="required: actually run the write-verify cycle")
     ap.add_argument("--device", action="store_true", help="target is a live device (root required)")
     ap.add_argument("--block-kb", type=int, default=256)
+    mt.add_flag(ap)
     a = ap.parse_args()
     if a.diagnose:
         print("DIAGNOSTIC — THE SPIN MAN (the write-verify pass)")
@@ -54,6 +56,7 @@ def main():
     n = max(1, size // block)
     ok = weak = 0
     t0 = time.time()
+    run_meter = mt.Meter("THE SPIN MAN", n, enabled=a.meter)
     with open(a.target, "r+b", buffering=0) as f:
         for i in range(n):
             off = i * block
@@ -65,6 +68,8 @@ def main():
             else:
                 weak += 1
                 print(f"  WEAK BLOCK @{off}: data did not survive the cycle")
+            run_meter.step(1, f"block {i + 1}")
+    run_meter.close()
     print(f"THE SPIN MAN: {n} blocks exercised in {time.time()-t0:.1f}s — "
           f"{ok} held their data, {weak} weak.")
     print("VERDICT:", "SOUND — every block held." if not weak else "WEAK BLOCKS FOUND — back up and retire this drive.")

@@ -89,6 +89,26 @@ def main():
               r.returncode == 0 and "SOUND" in r.stdout, r.stdout + r.stderr)
         check("Spin Man leaves the data exactly as it found it", sha_file(img) == img_hash)
 
+        r = run("spin_man.py", img, "--exercise", "--block-kb", "64", "--meter")
+        check("the progress meter shows when forced on",
+              r.returncode == 0 and "THE SPIN MAN" in r.stdout and "100.0%" in r.stdout,
+              r.stdout + r.stderr)
+        r = run("spin_man.py", img, "--exercise", "--block-kb", "64", "--no-meter")
+        check("--no-meter hides the progress meter",
+              r.returncode == 0 and "100.0%" not in r.stdout, r.stdout + r.stderr)
+
+        mdir = os.path.join(tmp, "Metered")
+        os.makedirs(mdir)
+        with open(os.path.join(mdir, "m.txt"), "w") as f: f.write("meter\n" * 50)
+        r = run("total_defrag.py", mdir, "--go", "--meter")
+        check("Total Defrag wears its copy and put-back meters",
+              r.returncode == 0 and "TOTAL DEFRAG: [" in r.stdout and "PUT BACK: [" in r.stdout
+              and "100.0%" in r.stdout, r.stdout + r.stderr)
+
+        r = run("just_examination.py", img, "--block-kb", "64", "--meter")
+        check("Just Examination's scan meter shows when forced on",
+              r.returncode == 0 and "blocks" in r.stdout, r.stdout + r.stderr)
+
         doomed = os.path.join(tmp, "Doomed")
         os.makedirs(os.path.join(doomed, "sub"))
         with open(os.path.join(doomed, "x.txt"), "w") as f: f.write("x")

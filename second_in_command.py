@@ -7,6 +7,7 @@ and the verdict. An uninstall you can check, not one you have
 to trust. Removal is destructive: it demands --execute, and it
 prints the order before it carries it out."""
 import argparse, importlib.metadata, os, shutil, subprocess, sys
+import meter as mt
 
 def sweep_path(p):
     return os.path.exists(p)
@@ -19,6 +20,7 @@ def main():
     ap.add_argument("--diagnose", action="store_true", help="check the instrument and the target, then stop")
     ap.add_argument("--pip", action="store_true")
     ap.add_argument("--execute", action="store_true", help="required: carry out the removal")
+    mt.add_flag(ap)
     a = ap.parse_args()
     if a.diagnose:
         print("DIAGNOSTIC — THE SECOND IN COMMAND (the verifiable uninstaller)")
@@ -74,8 +76,17 @@ def main():
     print(f"ORDER: remove {kind} {p} ({n} file(s))")
     if not a.execute:
         print("Awaiting --execute. Nothing removed."); return 0
-    if kind == "folder": shutil.rmtree(p)
-    else: os.remove(p)
+    if kind == "folder":
+        run_meter = mt.Meter("SECOND IN COMMAND", max(1, n), enabled=a.meter)
+        for root, dirs, files in os.walk(p, topdown=False):
+            for fn in files:
+                os.remove(os.path.join(root, fn)); run_meter.step(1, fn)
+            for dn in dirs:
+                os.rmdir(os.path.join(root, dn))
+        os.rmdir(p)
+        run_meter.close()
+    else:
+        os.remove(p)
     left = sweep_path(p)
     print(f"RECEIPT: {p} removed; ground swept; leftover: {'FOUND' if left else 'none'}")
     print("VERDICT:", "LEFTOVERS FOUND." if left else "CLEAN — verified gone.")

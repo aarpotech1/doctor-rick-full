@@ -52,8 +52,10 @@ tool on the rail:
   7. Diagnostic — the suite's own check. It checks the house,
      every instrument file, the roads (smartctl, winget, pip),
      and reads EXCEL WHILE IT IS RUNNING — PID, status, memory,
-     CPU, threads. Every instrument also carries --diagnose for
-     its own read-only check.
+     CPU, threads. Every instrument prints its law before it acts, wears an optional
+progress meter while it runs (--meter / --no-meter), and carries a
+read-only diagnostic. Every instrument also carries --diagnose for
+its own read-only check.
 
   8. End Task — the end-task program. It shows the programs running,
      names the ones holding a file or folder open, and ends them on
