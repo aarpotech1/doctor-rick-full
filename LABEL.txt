@@ -6,7 +6,7 @@ EIGHT INSTRUMENTS · ONE SUITE · $20
   1. Captain Rick's Just Examination — read-only drive diagnosis
   2. The Spin Man — the deep surface exercise pass
   3. Total Defrag — ordered rewrite, hash-verified
-  4. The Captain's Updater — app updates, list shown first
+  4. The Captain's Updater — app and driver updates, list shown first
   5. The Second in Command — verifiable uninstaller, with receipt
   6. CPU Peak Meter — the whole-system meter
   7. Diagnostic — the suite's own check, Excel while it runs included

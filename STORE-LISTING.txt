@@ -36,9 +36,11 @@ tool on the rail:
      is touched before every hash is proven. (--copy-out leaves the
      original untouched and stands the verified copies beside it.)
 
-  4. The Captain's Updater — app updates, list first, nothing in
-     the dark. Watches the machine's apps through winget on
-     Windows 10/11 and through pip/PyPI elsewhere.
+  4. The Captain's Updater — app updates and driver updates, list
+     first, nothing in the dark. Watches the machine's apps through
+     winget on Windows 10/11 and through pip/PyPI elsewhere; the
+     driver road (--drivers) lists the driver updates Windows Update
+     offers and installs them only on --apply.
 
   5. The Second in Command — the verifiable uninstaller. Carries
      out the removal order, sweeps the ground, and issues a receipt:

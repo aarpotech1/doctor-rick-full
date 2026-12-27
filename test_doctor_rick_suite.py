@@ -2,7 +2,7 @@
 """test_doctor_rick_suite.py — the proof battery for every instrument in
 DOCTOR RICK 1.0, by AARPOTECH.  Run it the house way:
     python test_doctor_rick_suite.py   (exit 0 = all proven)"""
-import hashlib, os, subprocess, sys, tempfile
+import hashlib, json, os, subprocess, sys, tempfile
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 passed = failed = 0
@@ -120,6 +120,28 @@ def main():
         check("Captain's Updater lists first and exits 0",
               r.returncode == 0 and ("THE CAPTAIN'S UPDATER" in r.stdout
               or "All apps current" in r.stdout), r.stdout + r.stderr)
+        r = run("captains_updater.py", "--drivers")
+        check("the driver road lists or stands STANDBY, cleanly",
+              r.returncode == 0 and "DRIVER UPDATES" in r.stdout, r.stdout + r.stderr)
+
+        if HERE not in sys.path: sys.path.insert(0, HERE)
+        import captains_updater as cu
+        one = cu.parse_wua_drivers(json.dumps(
+            {"Title": "One Driver", "DriverClass": "DISPLAY", "DriverDate": "2026-11-02",
+             "Size": 1048576}))
+        check("the driver parser reads a single offered update",
+              len(one) == 1 and one[0]["title"] == "One Driver" and one[0]["cls"] == "DISPLAY", str(one))
+        check("the driver parser holds empty and malformed text",
+              cu.parse_wua_drivers("") == [] and cu.parse_wua_drivers("not json") == []
+              and cu.parse_wua_drivers("{}")[0]["title"] == "?")
+        pk = cu.parse_pnputil_drivers(
+            "Published Name: oem1.inf\nOriginal Name: x.inf\nProvider Name: NVIDIA\n"
+            "Class Name: Display\nDriver Version: 32.0.15.6070\n\n"
+            "Published Name: oem2.inf\nProvider Name: Intel\nClass Name: NET\n"
+            "Driver Version: 1.0.0.2\n")
+        check("the driver package parser reads the installed packages",
+              len(pk) == 2 and pk[0]["published"] == "oem1.inf"
+              and pk[1]["provider"] == "Intel" and pk[1]["version"] == "1.0.0.2", str(pk))
 
         r = run("cpu_peak_meter.py")
         ok = r.returncode == 0 and all(k in r.stdout for k in
