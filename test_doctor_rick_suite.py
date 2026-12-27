@@ -109,6 +109,19 @@ def main():
         check("Just Examination's scan meter shows when forced on",
               r.returncode == 0 and "blocks" in r.stdout, r.stdout + r.stderr)
 
+        r = run("total_defrag.py", mdir, "--map")
+        check("the sector map IDs the unit's sectors and draws the unit chart",
+              r.returncode == 0 and "SECTOR MAP" in r.stdout and "UNIT" in r.stdout
+              and "SECTORS" in r.stdout and "CHART" in r.stdout
+              and "·" in r.stdout, r.stdout + r.stderr)
+        import unitmap
+        fake_unit = {"unit": "X", "sector": 512, "sectors": 1000, "used_sectors": 250,
+                     "used": 250 * 512, "free": 750 * 512, "total": 1000 * 512}
+        rows = unitmap.chart(fake_unit, cols=10, rows=10, highlight=[(500, 100)])
+        check("the unit chart is the size asked and marks the highlighted sectors",
+              len(rows) == 10 and all(len(x) == 10 for x in rows)
+              and rows[5][0] == "▓" and rows[1][0] == "█" and rows[9][0] == "·", str(rows))
+
         doomed = os.path.join(tmp, "Doomed")
         os.makedirs(os.path.join(doomed, "sub"))
         with open(os.path.join(doomed, "x.txt"), "w") as f: f.write("x")

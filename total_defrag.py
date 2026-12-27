@@ -14,6 +14,7 @@ from defrag and loses life — point this at a spinning disk."""
 import argparse, os, shutil, sys
 import transfer as xfer
 import meter as mt
+import unitmap
 
 LAW = "TOTAL DEFRAG LAW: nothing original is touched until every hash stands."
 
@@ -71,6 +72,45 @@ def diagnose(a):
     print("VERDICT:", "READY — Total Defrag can run." if ok else "NOT READY — see above.")
     return 0 if ok else 2
 
+def sector_map(a):
+    print("SECTOR MAP — the unit and the defrag (read-only: nothing is touched)")
+    folder = os.path.normpath(os.path.abspath(a.folder))
+    unit = unitmap.unit_of(folder)
+    files, _ = gather(folder, os.path.abspath(folder + ".defrag-staging"))
+    owned = []
+    for rel, p, size in files:
+        owned.append((rel, max(0, -(-size // unit["sector"]))))
+    total_own = sum(s for _, s in owned)
+    print(f"  UNIT      {unit['unit']} — holding {folder}")
+    print(f"  SECTOR    {unit['sector']} bytes per sector, {unit['sectors_per_cluster']} sectors per cluster")
+    print(f"  SECTORS   {unit['sectors']} on the unit — {unit['used_sectors']} used, "
+          f"{unit['sectors'] - unit['used_sectors']} free")
+    print(f"  DEFRAG    {len(files)} files holding {total_own} sectors — the unit being defragged")
+    exts = unitmap.folder_extents(files, unit["sectors_per_cluster"])
+    highlight = []
+    if exts is not None:
+        for rel, runs in exts.items():
+            for start, count in runs:
+                highlight.append((start, count))
+        ext_count = sum(len(v) for v in exts.values())
+        print(f"  EXTENTS   {ext_count} physical extents across {len(exts)} file(s) — the sectors ID'd")
+        for rel, runs in sorted(exts.items()):
+            if len(runs) > 1:
+                print(f"    FRAGMENTED {rel} — {len(runs)} extents")
+    else:
+        print("  EXTENTS   STANDBY — physical extents are a Windows road; the chart stands logical")
+    per_cell = max(1, unit["sectors"] // (64 * 12))
+    print(f"  CHART     the unit — each cell ≈ {per_cell} sectors")
+    for line in unitmap.chart(unit, 64, 12, highlight):
+        print("  " + line)
+    print("  LEGEND    █ used · free" + (" ▓ this defrag's files" if exts is not None else ""))
+    for rel, sectors in owned[:10]:
+        print(f"    {rel} — {sectors} sector(s)")
+    if len(owned) > 10:
+        print(f"    ... and {len(owned) - 10} more file(s)")
+    print("VERDICT: MAPPED — read-only, nothing was touched.")
+    return 0
+
 def main():
     try: sys.stdout.reconfigure(encoding="utf-8", errors="replace")
     except AttributeError: pass
@@ -80,6 +120,8 @@ def main():
     ap.add_argument("--go", action="store_true", help="required: perform the rewrite")
     ap.add_argument("--copy-out", action="store_true",
                     help="leave the original untouched; keep the verified copies in <folder>.defragged")
+    ap.add_argument("--map", action="store_true",
+                    help="ID the unit's sectors and draw the unit chart for this defrag (read-only)")
     mt.add_flag(ap)
     a = ap.parse_args()
     print(LAW)
@@ -90,6 +132,8 @@ def main():
     folder = os.path.normpath(os.path.abspath(a.folder))
     if not os.path.isdir(folder):
         print("TOTAL DEFRAG: no such folder."); return 2
+    if a.map:
+        return sector_map(a)
     dest = folder + (".defragged" if a.copy_out else ".defrag-staging")
     files, dirs = gather(folder, os.path.abspath(dest))
     total = sum(s for _, _, s in files)

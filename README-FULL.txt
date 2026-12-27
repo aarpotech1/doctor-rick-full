@@ -22,6 +22,7 @@ rail, the percent, the count and the pace; --no-meter hides it, and
     python doctor_rick.py 3 D:\Data --go   (defrag: rewrite in order,
         hash-verify, put the verified copies back in place; --copy-out
         leaves the original untouched instead)
+    python doctor_rick.py 3 D:\Data --map   sector map: IDs the unit's sectors and draws the unit chart
 The CPU Peak Meter also uses the psutil package (pip install psutil).
 Every instrument prints its law before it acts: the Examination
 never writes; the Spin Man refuses without --exercise; the
