@@ -57,7 +57,7 @@ def main():
     ok = weak = 0
     t0 = time.time()
     run_meter = mt.Meter("THE SPIN MAN", n, enabled=a.meter, unit="blocks",
-                         total_bytes=n * block)
+                         total_bytes=n * block, live_path=a.target)
     with open(a.target, "r+b", buffering=0) as f:
         for i in range(n):
             off = i * block

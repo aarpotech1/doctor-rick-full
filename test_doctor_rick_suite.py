@@ -90,9 +90,10 @@ def main():
         check("Spin Man leaves the data exactly as it found it", sha_file(img) == img_hash)
 
         r = run("spin_man.py", img, "--exercise", "--block-kb", "64", "--meter")
-        check("the progress meter shows when forced on — percent, count, MB, speed",
+        check("the progress meter shows when forced on — percent, count, MB, speed, live RAM and disk",
               r.returncode == 0 and "THE SPIN MAN" in r.stdout and "100.0%" in r.stdout
-              and "blocks" in r.stdout and "MB" in r.stdout and "MB/s" in r.stdout,
+              and "blocks" in r.stdout and "MB" in r.stdout and "MB/s" in r.stdout
+              and "RAM " in r.stdout and "DISK " in r.stdout,
               r.stdout + r.stderr)
         r = run("spin_man.py", img, "--exercise", "--block-kb", "64", "--no-meter")
         check("--no-meter hides the progress meter",
@@ -179,8 +180,8 @@ def main():
 
         r = run("cpu_peak_meter.py")
         ok = r.returncode == 0 and all(k in r.stdout for k in
-             ("WHOLE-SYSTEM METER", "CPU", "RAM"))
-        check("CPU Peak Meter draws the whole-system rail", ok, r.stdout + r.stderr)
+             ("WHOLE-SYSTEM METER", "CPU", "RAM", "DISK"))
+        check("CPU Peak Meter draws the whole-system rail — CPU, RAM and disk", ok, r.stdout + r.stderr)
 
         dummy = subprocess.Popen(
             [sys.executable, "-c",

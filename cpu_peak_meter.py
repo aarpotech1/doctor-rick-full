@@ -41,6 +41,15 @@ def read():
     lines.append(f"RAM      {rail(vm.percent)} {vm.percent:.1f}% of {vm.total/1e9:.1f} GB")
     try:
         import os
+        du = psutil.disk_usage(os.path.abspath(os.sep))
+        lines.append(f"DISK     {rail(du.percent)} {du.percent:.1f}% of {du.total/1e9:.1f} GB")
+        c = psutil.disk_io_counters()
+        if c is not None:
+            lines.append(f"DISK IO  read {c.read_bytes/1e6:.0f} MB · written {c.write_bytes/1e6:.0f} MB since boot")
+    except Exception:
+        lines.append("DISK     hidden by this house — named, not invented")
+    try:
+        import os
         la = os.getloadavg()
         lines.append(f"LOAD     1m {la[0]:.2f} · 5m {la[1]:.2f} · 15m {la[2]:.2f}")
     except (OSError, AttributeError):
@@ -70,6 +79,13 @@ def diagnose():
         print("  load      readable")
     except (OSError, AttributeError):
         print("  load      STANDBY — hidden by this house")
+    try:
+        import os
+        du = psutil.disk_usage(os.path.abspath(os.sep))
+        print(f"  disk      readable — {du.total / 1e9:.1f} GB aboard, {du.percent:.1f}% used")
+    except Exception as e:
+        print(f"  disk      NOT READABLE ({e})")
+        tasks.append("TASK: the disk reading is hidden — check psutil's access on this machine")
     for t in tasks: print("  " + t)
     print("VERDICT:", "READY — the meter can read." if ok else "NOT READY — see above.")
     return 0 if ok else 2

@@ -68,7 +68,7 @@ def scan(target, block_kb, sample_mb, slow_ms, progress=True):
     if progress:
         import meter as mt
         moving = mt.Meter("JUST EXAMINATION", total_blocks, enabled=True,
-                          unit="blocks", total_bytes=limit)
+                          unit="blocks", total_bytes=limit, live_path=target)
     with open(target, "rb", buffering=0) as f:
         for i in range(total_blocks):
             off = i * block

@@ -163,7 +163,7 @@ def main():
         print(f"TOTAL DEFRAG: could not make {dest} ({e}) — nothing was touched."); return 2
     good, bad = [], []
     run_meter = mt.Meter("TOTAL DEFRAG", len(files), enabled=a.meter, unit="files",
-                         total_bytes=total)
+                         total_bytes=total, live_path=folder)
     for i, (rel, p, size) in enumerate(files, 1):
         d = os.path.join(dest, rel)
         try:

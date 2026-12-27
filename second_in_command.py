@@ -84,7 +84,7 @@ def main():
                 try: sizes[fp] = os.path.getsize(fp)
                 except OSError: sizes[fp] = 0
         run_meter = mt.Meter("SECOND IN COMMAND", max(1, n), enabled=a.meter,
-                             unit="files", total_bytes=sum(sizes.values()))
+                             unit="files", total_bytes=sum(sizes.values()), live_path=p)
         for root, dirs, files in os.walk(p, topdown=False):
             for fn in files:
                 fp = os.path.join(root, fn)
