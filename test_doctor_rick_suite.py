@@ -40,9 +40,9 @@ def main():
               "Second in Command", "CPU Peak Meter", "Diagnostic", "End Task",
               "Update Info"))
         check("the door lists all nine instruments", ok, r.stdout + r.stderr)
-        r = run("doctor_rick.py", "9")
+        r = run("doctor_rick.py", "99")
         check("a bad instrument number is refused plainly",
-              r.returncode == 2 and "No instrument numbered 9" in r.stdout, r.stdout)
+              r.returncode == 2 and "No instrument numbered 99" in r.stdout, r.stdout)
         r = run("doctor_rick.py", "3", tmp)
         check("the door runs an instrument by number",
               r.returncode == 0 and "TOTAL DEFRAG LAW" in r.stdout, r.stdout + r.stderr)
