@@ -8,7 +8,7 @@ Downloads app), and the listing stands.
 
 ------------------------------------------------------------
 TITLE
-DOCTOR RICK 1 — Eight Instrument Suite for Windows
+DOCTOR RICK 1 — Nine Instrument Suite for Windows
 ------------------------------------------------------------
 SUMMARY (one line under the title)
 A drive doctor, a defrag, an updater, an uninstaller, a system
@@ -62,6 +62,14 @@ its own read-only check.
      your word so a task is not left locked — with a receipt: what
      was ended, what refused, and the verdict.
 
+  9. Update Info — the build the program is, and the update roads:
+     the store and the GitHub release. Add --check to read the release
+     page and say whether a newer build stands.
+
+UPDATES: build 2 replaces build 1. Every build stands here at the store
+and at the GitHub release page; the program's Update Info names both
+roads and checks the release for a newer build.
+
 Every instrument prints its law before it acts: the Examination
 never writes; the Spin Man refuses without --exercise; Total Defrag
 touches nothing original until every hash stands; the Second in
@@ -92,7 +100,7 @@ WHAT THE BUYER GETS
     INSTALL.bat (or run python install.py). The installer stands a
     launcher and verifies every installed file; --uninstall removes
     it with a receipt.
-  - The full Doctor Rick 1 suite (the eight instruments above) as
+  - The full Doctor Rick 1 suite (the nine instruments above) as
     Python source files with the launcher and the labels.
   - The README-FULL.txt and LABEL.txt, printed with the laws.
   - The proof battery (test scripts) and the GitHub Actions road.

@@ -13,12 +13,13 @@ TOOLS = [
     ("6", "CPU Peak Meter", "cpu_peak_meter.py", "the whole-system meter on the Captain's rail"),
     ("7", "Diagnostic", "diagnose.py", "the suite's own check — instruments, roads, Excel while it runs"),
     ("8", "End Task", "end_task.py", "the end-task program — ends programs locking a file, with a receipt"),
+    ("9", "Update Info", "updates.py", "the build and the update roads — the store and the GitHub release"),
 ]
 def main():
     try: sys.stdout.reconfigure(encoding="utf-8", errors="replace")
     except AttributeError: pass
     print("=" * 60)
-    print("DOCTOR RICK — by AARPOTECH · Captain Rick commanding")
+    print("DOCTOR RICK 1 — by AARPOTECH · Captain Rick commanding")
     print("=" * 60)
     for n, name, _, desc in TOOLS:
         print(f"  {n}. {name} — {desc}")

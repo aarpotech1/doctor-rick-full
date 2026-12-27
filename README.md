@@ -1,5 +1,5 @@
 DOCTOR RICK 1 — FULL VERSION, by AARPOTECH — $20  [STABLE BUILD — build 1, declared by the Captain 2026-12-22]
-Eight instruments under Captain Rick's command:
+Nine instruments under Captain Rick's command:
   1. Captain Rick's Just Examination — read-only drive diagnosis
   2. The Spin Man — the deep surface exercise pass (write-verify)
   3. Total Defrag — ordered rewrite, hash-verified (spinning disks)
@@ -8,7 +8,11 @@ Eight instruments under Captain Rick's command:
   6. CPU Peak Meter — whole-system meter on the Captain's rail
   7. Diagnostic — the suite's own check: instruments, roads, and Excel while it runs
   8. End Task — the end-task program: names and ends programs locking a file, with a receipt
+  9. Update Info — the build and the update roads: the store and the GitHub release
 PLATFORM: Windows 11, backwards compatible to Windows 10.
+UPDATES: build 2 replaces build 1 — every build stands at the store and
+at the GitHub release page. `python doctor_rick.py 9 --check` reads the
+release page and says whether a newer build stands.
 Runs anywhere Python 3.10+ runs (python.org or the Microsoft
 Store). Double-click RUN-DOCTOR-RICK.bat, or:
     python doctor_rick.py 1 D:\  (and so on, by number)
@@ -36,3 +40,8 @@ DoD 5220.22-M tradition and is a separate operation.
 Donations: PayPal rmetcough@gmail.com · gofund.me/7d165f8b
 License: LICENSE.txt — the AARPOTECH attribution license ("Doctor Rick, by Richard Dale Medcoff Jr., AARPOTECH").
 All sales final. #Aarpotech1Deals #DontGiveUp #GodIsGood
+
+TESTERS WANTED — the public testers repository stands at
+https://github.com/aarpotech1/doctor-rick-testers . Pull it, run the
+suite, and open an Issue on GitHub saying what you pressed, what
+happened, and your Windows version — the Captain reads every one.

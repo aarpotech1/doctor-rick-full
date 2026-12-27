@@ -14,7 +14,7 @@ import argparse, hashlib, os, platform, shutil, sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 FILES = ["doctor_rick.py", "just_examination.py", "spin_man.py", "total_defrag.py",
          "captains_updater.py", "second_in_command.py", "cpu_peak_meter.py",
-         "diagnose.py", "end_task.py", "transfer.py", "meter.py", "unitmap.py",
+         "diagnose.py", "end_task.py", "transfer.py", "meter.py", "unitmap.py", "updates.py",
          "README.md", "README-FULL.txt", "LABEL.txt", "LICENSE.txt", "RUN-DOCTOR-RICK.bat"]
 MARKER = ".doctor-rick-home"
 LAUNCHER = "doctor-rick.bat" if platform.system() == "Windows" else "doctor-rick"

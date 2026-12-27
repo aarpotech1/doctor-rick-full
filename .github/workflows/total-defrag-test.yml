@@ -37,7 +37,7 @@ jobs:
           mkdir -p stage dist
           cp doctor_rick.py just_examination.py spin_man.py total_defrag.py \
              captains_updater.py second_in_command.py cpu_peak_meter.py diagnose.py \
-             end_task.py transfer.py meter.py unitmap.py install.py INSTALL.bat RUN-DOCTOR-RICK.bat \
+             end_task.py transfer.py meter.py unitmap.py updates.py install.py INSTALL.bat RUN-DOCTOR-RICK.bat \
              README.md README-FULL.txt LABEL.txt LICENSE.txt STORE-LISTING.txt stage/
           (cd stage && zip -r ../dist/DoctorRick-1.zip .)
           ls -l dist

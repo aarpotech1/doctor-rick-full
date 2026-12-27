@@ -37,8 +37,9 @@ def main():
         r = run("doctor_rick.py")
         ok = r.returncode == 0 and all(k in r.stdout for k in
              ("Just Examination", "Spin Man", "Total Defrag", "Updater",
-              "Second in Command", "CPU Peak Meter", "Diagnostic", "End Task"))
-        check("the door lists all eight instruments", ok, r.stdout + r.stderr)
+              "Second in Command", "CPU Peak Meter", "Diagnostic", "End Task",
+              "Update Info"))
+        check("the door lists all nine instruments", ok, r.stdout + r.stderr)
         r = run("doctor_rick.py", "9")
         check("a bad instrument number is refused plainly",
               r.returncode == 2 and "No instrument numbered 9" in r.stdout, r.stdout)
@@ -48,12 +49,21 @@ def main():
 
         r = run("diagnose.py")
         ok = (r.returncode == 0 and "EXCEL" in r.stdout and "READY" in r.stdout
-              and "INSTRUMENTS THAT STAND: 7/7" in r.stdout and "THE TASKS" in r.stdout)
+              and "INSTRUMENTS THAT STAND: 8/8" in r.stdout and "THE TASKS" in r.stdout)
         check("the Diagnostic checks the house, every instrument and Excel, and lists its tasks",
               ok, r.stdout + r.stderr)
         r = run("doctor_rick.py", "7")
         check("the door runs the Diagnostic by number",
               r.returncode == 0 and "DOCTOR RICK — DIAGNOSTIC" in r.stdout, r.stdout + r.stderr)
+        r = run("updates.py")
+        check("the Update Info names the build, the store and the release",
+              r.returncode == 0 and "BUILD     1 aboard" in r.stdout
+              and "STORE" in r.stdout and "RELEASE" in r.stdout
+              and "github.com/aarpotech1/doctor-rick-full/releases" in r.stdout,
+              r.stdout + r.stderr)
+        r = run("doctor_rick.py", "9")
+        check("the door runs Update Info by number",
+              r.returncode == 0 and "UPDATE INFORMATION" in r.stdout, r.stdout + r.stderr)
 
         for script, args in (("just_examination.py", (img,)),
                              ("spin_man.py", (img,)),

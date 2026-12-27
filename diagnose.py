@@ -18,6 +18,7 @@ INSTRUMENTS = [
     ("5", "The Second in Command", "second_in_command.py"),
     ("6", "CPU Peak Meter", "cpu_peak_meter.py"),
     ("8", "End Task", "end_task.py"),
+    ("9", "Update Info", "updates.py"),
 ]
 
 def house(tasks):
