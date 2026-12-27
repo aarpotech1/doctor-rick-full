@@ -198,7 +198,7 @@ def main():
         print("THE CAPTAIN'S UPDATER (Windows / winget):")
         print("\n".join(lines) if lines else "  All apps current.")
         if a.apply:
-            run_meter = mt.Meter("UPDATER", 1, enabled=a.meter)
+            run_meter = mt.Meter("UPDATER", 1, enabled=a.meter, unit="apps")
             run_meter.show("winget upgrade --all")
             subprocess.run(["winget", "upgrade", "--all", "--include-unknown"], timeout=1800)
             run_meter.close("done")
@@ -218,7 +218,7 @@ def main():
     if not a.apply:
         print("List only — nothing updated. Add --apply and the Captain's Updater brings them current.")
         return 0
-    run_meter = mt.Meter("UPDATER", len(rows), enabled=a.meter)
+    run_meter = mt.Meter("UPDATER", len(rows), enabled=a.meter, unit="apps")
     for r in rows:
         name = r.get("name", "")
         print(f"Updating {name} ...")

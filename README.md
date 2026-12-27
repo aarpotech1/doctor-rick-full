@@ -21,8 +21,9 @@ Store). Double-click RUN-DOCTOR-RICK.bat, or:
     python doctor_rick.py 3 D:\Data --map   sector map: IDs the unit's sectors and draws the unit chart
 Every instrument takes --diagnose for its own read-only check.
 Every running instrument wears a progress meter on the console — the
-rail, the percent, the count and the pace; --no-meter hides it, and
---meter brings it on even when the output is piped.
+rail, the percent, the count (files, blocks or programs), the megabytes
+moved and the speed; --no-meter hides it, and --meter brings it on even
+when the output is piped.
 The CPU Peak Meter also uses the psutil package (pip install psutil).
 Every instrument prints its law before it acts: the Examination
 never writes; the Spin Man refuses without --exercise; the

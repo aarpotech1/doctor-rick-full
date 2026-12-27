@@ -56,7 +56,8 @@ def main():
     n = max(1, size // block)
     ok = weak = 0
     t0 = time.time()
-    run_meter = mt.Meter("THE SPIN MAN", n, enabled=a.meter)
+    run_meter = mt.Meter("THE SPIN MAN", n, enabled=a.meter, unit="blocks",
+                         total_bytes=n * block)
     with open(a.target, "r+b", buffering=0) as f:
         for i in range(n):
             off = i * block
@@ -68,7 +69,7 @@ def main():
             else:
                 weak += 1
                 print(f"  WEAK BLOCK @{off}: data did not survive the cycle")
-            run_meter.step(1, f"block {i + 1}")
+            run_meter.step(1, f"block {i + 1}", len(data))
     run_meter.close()
     print(f"THE SPIN MAN: {n} blocks exercised in {time.time()-t0:.1f}s — "
           f"{ok} held their data, {weak} weak.")

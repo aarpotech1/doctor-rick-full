@@ -77,10 +77,18 @@ def main():
     if not a.execute:
         print("Awaiting --execute. Nothing removed."); return 0
     if kind == "folder":
-        run_meter = mt.Meter("SECOND IN COMMAND", max(1, n), enabled=a.meter)
+        sizes = {}
+        for root, dirs, files in os.walk(p):
+            for fn in files:
+                fp = os.path.join(root, fn)
+                try: sizes[fp] = os.path.getsize(fp)
+                except OSError: sizes[fp] = 0
+        run_meter = mt.Meter("SECOND IN COMMAND", max(1, n), enabled=a.meter,
+                             unit="files", total_bytes=sum(sizes.values()))
         for root, dirs, files in os.walk(p, topdown=False):
             for fn in files:
-                os.remove(os.path.join(root, fn)); run_meter.step(1, fn)
+                fp = os.path.join(root, fn)
+                os.remove(fp); run_meter.step(1, fn, sizes.get(fp, 0))
             for dn in dirs:
                 os.rmdir(os.path.join(root, dn))
         os.rmdir(p)

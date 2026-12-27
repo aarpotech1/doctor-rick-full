@@ -64,6 +64,11 @@ def scan(target, block_kb, sample_mb, slow_ms, progress=True):
     total_blocks = max(1, limit // block)
     slow, failed = [], []
     t0 = time.time()
+    moving = None
+    if progress:
+        import meter as mt
+        moving = mt.Meter("JUST EXAMINATION", total_blocks, enabled=True,
+                          unit="blocks", total_bytes=limit)
     with open(target, "rb", buffering=0) as f:
         for i in range(total_blocks):
             off = i * block
@@ -79,10 +84,8 @@ def scan(target, block_kb, sample_mb, slow_ms, progress=True):
             ms = (time.time() - s) * 1000
             if ms > slow_ms:
                 slow.append((off, round(ms, 1)))
-            if progress and (i % 64 == 0 or i == total_blocks - 1):
-                print(f"\r  {rail(i + 1, total_blocks)} {i + 1}/{total_blocks} blocks",
-                      end="", flush=True)
-    if progress: print()
+            if moving: moving.step(1, f"block {i + 1}", len(data))
+    if moving: moving.close()
     elapsed = time.time() - t0
     if failed:
         verdict = "FAILING — unreadable blocks found. Back up what you can, now."

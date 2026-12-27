@@ -162,7 +162,8 @@ def main():
     except OSError as e:
         print(f"TOTAL DEFRAG: could not make {dest} ({e}) — nothing was touched."); return 2
     good, bad = [], []
-    run_meter = mt.Meter("TOTAL DEFRAG", total or len(files), enabled=a.meter)
+    run_meter = mt.Meter("TOTAL DEFRAG", len(files), enabled=a.meter, unit="files",
+                         total_bytes=total)
     for i, (rel, p, size) in enumerate(files, 1):
         d = os.path.join(dest, rel)
         try:
@@ -177,7 +178,7 @@ def main():
             bad.append((rel, why))
             print(f"  [{i}/{len(files)}] {rel} — FAILED: {why}")
             print(f"  TASK: end the program locking it — python end_task.py --file \"{p}\" --execute")
-        run_meter.step(size if total else 1, rel)
+        run_meter.step(1, rel, size)
     run_meter.close()
     if bad:
         print(f"RECEIPT: {len(good)}/{len(files)} files rewritten in order and verified in {dest}")
@@ -189,14 +190,18 @@ def main():
         print("VERDICT: DEFRAGGED AND PROVEN. Original untouched; verified copies in", dest)
         return 0
     stuck = []
-    back_meter = mt.Meter("PUT BACK", len(good), enabled=a.meter)
+    back_meter = mt.Meter("PUT BACK", len(good), enabled=a.meter,
+                          unit="files", total_bytes=total)
     for i, (rel, p, d) in enumerate(good, 1):
+        size = 0
+        try: size = os.path.getsize(p)
+        except OSError: pass
         try:
             os.replace(d, p)
         except OSError as e:
             stuck.append((rel, str(e)))
             print(f"  [{i}/{len(good)}] {rel} — could not put back: {e}")
-        back_meter.step(1, rel)
+        back_meter.step(1, rel, size)
     back_meter.close()
     if stuck:
         print(f"RECEIPT: {len(good)-len(stuck)}/{len(files)} files put back in place in order;"

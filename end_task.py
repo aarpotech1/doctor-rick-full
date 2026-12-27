@@ -129,7 +129,7 @@ def main():
     if not a.execute:
         print("Awaiting --execute. Nothing ended."); return 0
     ended, stuck = 0, []
-    run_meter = mt.Meter("END TASK", len(targets), enabled=a.meter)
+    run_meter = mt.Meter("END TASK", len(targets), enabled=a.meter, unit="programs")
     for p in targets:
         name = p.info.get("name") or "?"
         if end_one(psutil, p): ended += 1

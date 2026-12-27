@@ -90,8 +90,9 @@ def main():
         check("Spin Man leaves the data exactly as it found it", sha_file(img) == img_hash)
 
         r = run("spin_man.py", img, "--exercise", "--block-kb", "64", "--meter")
-        check("the progress meter shows when forced on",
-              r.returncode == 0 and "THE SPIN MAN" in r.stdout and "100.0%" in r.stdout,
+        check("the progress meter shows when forced on — percent, count, MB, speed",
+              r.returncode == 0 and "THE SPIN MAN" in r.stdout and "100.0%" in r.stdout
+              and "blocks" in r.stdout and "MB" in r.stdout and "MB/s" in r.stdout,
               r.stdout + r.stderr)
         r = run("spin_man.py", img, "--exercise", "--block-kb", "64", "--no-meter")
         check("--no-meter hides the progress meter",
