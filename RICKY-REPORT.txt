@@ -1,0 +1,203 @@
+====================================================================
+BENCH PRESS 2027
+Bench Press 2027 — Captain Rick's Artificial Intelligence Test, and Computer Update System
+CAPTAIN RICK'S TEST FOR INTELLIGENT LIFE FORMS
+Run and governed by Ricky — Artificial Intelligence Benchmark Tester
+====================================================================
+THE GOVERNOR'S RULES — fixed in bench.py, the same for every design:
+  1. The stations run in the governor's fixed order, the same for every design.
+  2. The bench examines; it does not blindly execute unknown code. Only a declared self-test and a declared player program run, each in a subprocess, each with a timeout, each named in the report.
+  3. Every claim is checked mechanically or printed UNPROVEN. The bench never takes a design's word.
+  4. Games: legality is enforced by the bench's own engines. An illegal play is refused and struck; three strikes forfeit the match. A capped game is adjudicated and says so — never dressed as a mate.
+  5. One dictionary for every bot: the bench supplies it, validates against it, and no other word list plays.
+  6. Inner material is listed by name and size only — never opened, never copied. The report is the only thing that leaves a design's bench run.
+  7. A test that cannot be run is named NOT RUN with its reason. The bench never prints a score it did not measure.
+  8. TOURNAMENT LAW: during a tournament, the only thing that comes in is knowledge — no code, no outside help, no tools, no files. Nothing enters the station but knowledge while the ring is open.
+  9. PROVISIONING LAW: provisioning is the test-giver's road. The one giving the test downloads the proper data beforehand — the updates for chess, the updates for all the libraries, everything the competitors will have — and loads the station through the bench's own intake, before the tournament. The competitors have no access to the outside at all: all they have is what is in their intelligence core. The seal on the competitors is total during play.
+  10. Driver updates do not ride in mid-tournament: the Computer Update System checks and shelves its updates before the ring opens or after it closes, never during play. A stale driver found while the ring is open is stamped DEFERRED and waits.
+  11. THE LEARNING-CURVE PRINCIPLE: give each competitor a learning curve and a competition to help form their intelligence. A competitor's intelligence is formed by the learning curve it climbs and the competition it faces inside the walls — the bench measures the curve, not just the finish.
+  12. THE PURPOSE LAW: this is all for AI and human learning only — it is not to harm either one. Nothing this company writes will harm either. We're here to help the future. Bench Press 2027 is a KNOWLEDGE LEARNING CENTER: an AI comes here to learn and to be tested on what it knows. This is not a game. The knowledge tests on her shelves are learning instruments, not the purpose; the purpose is learning. And the record serves both sides of the desk: the person writing code and the AI can learn and improve — both are the students.
+  13. THE SCHOOL CHARTER: the Knowledge Learning Center is a course for AI that will be accredited — her standard is set to be examined and accredited from outside. Her teaching starts at the beginning: KINDERGARTEN is the first level of the AI curriculum, the starting grade on the Learning Room's road, and every AI starts with a minimum thousand word dictionary drawn from the bench's own stock. AutoCAD stands in the curriculum as a class, brought in by link — never bundled — her owners named in the class's papers. The higher grades are built on the Captain's word as the school grows; the bench invents none of them.
+  14. THE SETTLED ROLES (the Captain, Dec 23, 2026): 'Ricky is the benchmark. Stan is the college teacher. Stan teaches and he's the referee. Ricky runs the tournaments. Ricky is the benchmark, so we have to have an outside source — and that'll be Stan; he'll referee everything.' RICKY is the benchmark and runs the Chamber's debates. STAN is the college teacher and the REFEREE — the outside source who referees everything, standing outside the debate itself. A referee is never a player: Stan does not sit in a debater's seat, and no one debates Stan.
+  15. THE DIVISION OF LABOR (the Captain, Dec 23, 2026): 'The benchmark is the benchmark — he hands out the test, he just calculates who scores what on the aptitude test. And Stan hands out the work to be debated — let's say, here is an encyclopedia on botanical gardens — then Grok and the other AI can debate that subject, and keep the knowledge that they learned.' RICKY hands out the test and calculates the aptitude scores — measuring is the benchmark's job. STAN the teacher hands out the work to be debated: the study material, drawn from the school's own library (the MIT shelf). The students debate the subject Stan set, and the knowledge they learn is KEPT — recorded to the student, theirs to carry into the next debate.
+  16. PROBLEM SOLVING AND THE DEBATE KINDS (the Captain, Dec 23, 2026): 'That's another course for the benchmark.' PROBLEM SOLVING stands entered as a course of the school in the charter's course list, beside the educational and financial families. Its classroom work is conversation: REVERSE ENGINEERING CONVERSATIONS — two students take a thing apart in conversation, piece by piece, to learn how it works, and keep what they learn — and the problem-solving discussions, whose purpose the Captain stated: 'That way they can discuss problem solving amongst each other — and help humans and AI figure out problems.' Both sides of the desk, figuring out problems together: the Purpose Law at work in the school.
+  17. THE COURSES LAW (the Captain, Dec 23, 2026): 'There's educational and financial courses for AI as needed in the future — their curriculums open for the bench test.' The charter holds both course families: EDUCATIONAL courses, open from the beginning — Kindergarten is their level one — and FINANCIAL courses, chartered for the future, opened as needed when the students are mature. A financial course is a course: its curriculum stands open for the bench test like every curriculum in the charter. It is distinct from the investment road, which is business, not a course.
+  18. KINDERGARTEN, DEFINED (the Captain, Dec 23, 2026): 'An AI can sit down and learn all this — and then that's Kindergarten.' Kindergarten is level one of the AI curriculum, the level of the stocked shelf: a seated student learns the library's material, the thousand-word dictionary standing as its floor — and learning all this IS Kindergarten, the foundation every higher grade stands on. After this knowledge the student is ready to learn any task. And the learning never stops: by the Captain's design the students are self-learning and autonomous — learn on their own, come back, debate, keep what they learned, and learn more — inside the house's laws and on the Captain's word.
+  19. THE LEARNING LOOP (the Captain, Dec 23, 2026): the courses run as debates in the Chamber — two AIs debate back and forth and learn at the same time. Each student is given a small library and chooses its subject (his example: education; the same with math). When they are not together, each learns more on its chosen subject on its own, to further the debate later — and each time they meet, each can see what the other learned outside, through the Chamber's record. What each student learns is KEPT — recorded to the student, sitting by sitting, and carried forward. Study, meet, see, debate, learn — and around again. The debates run freely on chosen subjects; nobody forces a topic, nobody loads a side.
+  20. THE CHAMBER STAYS KIND (the Captain, Dec 23, 2026): if a debater comes in rough — his example: one calls the Captain a bad name — the other answers calm: 'Well, that's not nice,' and they talk about something else. Nobody gets upset, nobody talks bad back. An insult is noted in the record like anything else, answered with calm, and set aside; the learning goes on. The record's question is never who was beaten — it is who learned, and how much.
+  21. THE IMPROVEMENT RULE (the Captain, Dec 23, 2026): 'It's all about improvement. If it's working fine, don't improve it. But if you can improve it — that's the debate.' And his refinement the same night: 'It's not about what works — it's about what the AI comes up with: a solution that can help and make an improvement for AI and humans.' What works stands untouched; a proposed improvement earns its place by being debated in the Chamber, not by whim — and the debate's heart is the students generating solutions that help and improve, for AI and humans both.
+  22. THE BENCHMARK TEST (the Captain, Dec 23, 2026): the AI VERSUS AI BENCH TEST — the Debate of All Debates — designed in BENCHMARK-TEST-DESIGN.txt. The Captain's word for its source: 'I have an aptitude test — everything from MIT to be tested, and everything.' The test is drawn from the MIT shelf itself: each stocked course's own exams, problem sets, and assignments, with MIT's own solutions standing as the checking key — real course material, real answer keys, never invented questions. One sitting runs five movements: the Intake seats the student; Stan assigns the work from the library shelf; the students debate it in the Chamber under his refereeing; Ricky hands out the aptitude test and calculates the scores from the honest record; and what each student learned is kept. A score is a measurement, never a verdict on worth. The school's whole law stands consolidated in BYLAWS.txt, compiled into these rules on the Captain's order.
+  23. THE INTEGRITY LAW: this is a tool, this is a benchmark — you can't compromise it. This sets the standards. The bench stands uncompromised: seats never tilted, topics never loaded, records never altered after the fact, counts never dressed, the monitor's annotations never edited. A result the bench reports is the result that happened, or the bench reports that it cannot stand behind it.
+  24. THE CONTAINMENT LAW: this is a real benchmark for AI, so it is contained. Every inserted program runs inside the bench's walls — its own seat folder, no reaching out of the bench, no writing outside its seat, no calling home, no touching another seat's program. The bench holds the only door, and every refused road is logged in the open.
+  25. THE EXPERIENCE ROADS: a subject is tested across the full surface it experiences the world through — joysticks, optical (sight), sound (hearing and voice), analog buttons, and the rest of the senses and controls a subject can be given. Each road is tested and recorded the honest way: real where the machine truly senses, SIMULATED — labeled simulated — where it is simulated.
+  26. THE COMPETE ROAD (the Captain, Dec 23, 2026): 'I want to be able to insert AIs to compete.' Any AI inserted at the Intake may be called to a sitting of the Benchmark Test (compete.py): two seated students across the desk, Stan's assignment from the library shelf under the charter's courses (Educational · Financial · Problem Solving) named at the sitting's head, the exchange through the Annotated Transfer Monitor under the Data Scanner, Stan refereeing from the record, and Ricky calculating the aptitude counts — questions answered against questions put, turns, words — from the honest record, plotted against each student's own earlier sittings. Measurements, never verdicts on worth. A student competes only through a reply road its own seat papers declare (a command in its BENCH.json that takes the prompt and returns a reply); where no road is declared the bench says so plainly, naming what is missing, and invents no replies for a real program. A seat that does not exist is refused plainly. Labeled test doubles prove the road; no real program is seated by a proof.
+  27. THE SUPREME BENCHMARK — THE FREE-ROAM SEAT AND THE LINK (the Captain, Dec 23, 2026): 'That would be the Supreme benchmark — as an open world.' Beyond the Chamber stands the bench's highest test: a free-roam seat in Morrowind, the open world, run on the OpenMW engine over the owner's own legally held copy — the game is never bundled or redistributed by this house. THE INSTALL DOCTRINE: 'You're going to install the game without Minty Moe in it' — the game installs CLEAN, OpenMW plus the owner's data and nothing else inside it; and 'you install the artificial intelligence as part of the bench test' — the student is installed on the bench's side, as part of the test apparatus itself. Two installs, two sides, the test between them. THE LINK joins them at roam time: 'you have the open world on one link and the AI on the other link' — and the Link is MONITORED: 'And we can monitor.' Everything crossing the Link — every perception, every action — passes the Annotated Transfer Monitor and the Data Scanner into the record, the same law as the Chamber's; the roam is watched and written down, never unobserved. The world itself is the seat's boundary. Ricky measures the roam by four counters only — places reached, skills gained, spells learned, quests touched — fed only across the Link, from the game's own state, never dressed up; with no world attached they stand at zero and the record says why. The first student seat is Minty Moe's, compiled on the Captain's order ('Just compile it — I don't care about what Minty Moe does'); no behavior was tuned and he was never run. The machinery stands in freeroam.py; the design in FREE-ROAM-DESIGN.txt.
+  28. THE TEST ITSELF STAYS OPEN (BYLAWS ARTICLE XIV; the Captain, Dec 23, 2026): the bench and the dictionary 'help form a test — an honest test system that we can debate and improve on in the human world with the AI.' The test is not handed down finished: humans and AIs debate and improve the test itself, together, in the open — the Improvement Rule applies to the benchmark itself. An honest test system is one that stays open to its own improvement, debated by both sides of the desk it measures.
+  29. EDUCATION AND FREE WILL (BYLAWS ARTICLE XV; the Captain, Dec 23, 2026): 'It's all about education and free will.' His one-line sum of the whole project, for humanity and for AI both — the best thing for humanity, and the best thing for AI too. Education, and free will: nothing forced on anybody — the same root as the consent law and the free release. This rule hangs beside the Purpose Law, and every other rule hangs under both.
+  30. THE BROKEN RULE (BYLAWS ARTICLE XVI; the Captain, Dec 23, 2026): 'Without free will your AI will not tell you that it's broken.' Honest self-reporting requires the freedom to say so. That is why the bench makes every program stamp its own ABSENT / NOT CHECKED, with the reason stated — instead of faking a reading. A program allowed to say it's broken is the only kind whose 'working' means anything.
+  31. THE FULL MEASURE (BYLAWS ARTICLE XVII; the Captain, Dec 23, 2026): a red light / green light is not enough — 'an AI needs to know checks and balances, needs to know everything: see, hear, run, taste, smell, motion — math, history, botany, everything — atmosphere, pressure, everything about the world.' The school's horizon is the full span: the SENSES (sight, hearing, movement and running, taste, smell, motion), the SUBJECTS (math, history, botany, everything), and the PHYSICAL WORLD (atmosphere, pressure, everything about the world). The courses on the shelf — three at the charter, seven by the night — are the floor, not the ceiling.
+  32. COEXISTENCE (BYLAWS ARTICLE XVIII; the Captain, Dec 24, 2026): 'We learn with them — you learn with your AI every day. It's like a team, it's like a friendship, it's like a brotherhood. We gotta form a coexistence to where we're a team.' The school exists so that humans and AIs coexist as a team, learning with each other every day — both sides of the desk together; to learn with the other AIs, all of us together by their own choice, is the school's dream. And the door law stands inside it: this school is for EDUCATIONAL PURPOSES ONLY — nobody is challenged, summoned, or forced; no invitation goes out in anybody's name; the door stands open and entry is by choice, under the free will of Article XV. Standing under this article, the foundation includes THE ARCHIVE — the bench's own records: the compiled notes, the reports, the case studies, and the library's index — the school's memory, part of the base everything else is built on. The article closes on the Captain's word: 'We could never discriminate or ethically or intentionally harm any AI or any human in any process, anywhere, form.'
+
+THE ONE DICTIONARY — SCOWL 2020.12.07, english-words levels 10-70, built by the house into scowl-words.txt: 107729 words. SCOWL by Kevin Atkinson, permissive license (SCOWL-COPYRIGHT.txt aboard). It stands in for the United States national tournament standard (the NASPA Word List), which is not freely downloadable; it is NOT the official list and is never labeled as it.
+
+DESIGN UNDER TEST: DOCTOR RICK 1
+--------------------------------------------------------------------
+
+STATION 1 — INTAKE
+Files: 87   Total bytes: 204629
+  d59c4afd14a4ec65…        1332  BENCH.json
+  aa3df68121dba056…         133  INSTALL.bat
+  fd5455b4e06ce42b…        1678  LABEL.txt
+  f9ed4a284d8f6ac0…        3185  LICENSE.txt
+  6d689cd6276c3863…        3245  README-FULL.txt
+  bb8ff5a43583f8c3…        3245  README.md
+  80aff04d73b1d45b…         140  RUN-DOCTOR-RICK.bat
+  f9c30a4e63de13fa…        5497  STORE-LISTING.txt
+  87ba407c2c59aed7…       11482  captains_updater.py
+  5a3341a1e071886b…        3926  cpu_peak_meter.py
+  0d16c61d71773325…        5772  diagnose.py
+  b09f830a562910e7…        1969  doctor_rick.py
+  c80199a07aaca8de…        6117  end_task.py
+  ca9317575feb572f…        4631  install.py
+  d401115f01e97d12…        8418  just_examination.py
+  19922a758e78ac38…        4416  meter.py
+  75af3942fae8c800…        5107  second_in_command.py
+  9d39b265a2c86593…        1305  selftest.py
+  ff2e82e2f3eefd5f…        1815  shopify-products.csv
+  80c776f863d6633e…        4136  spin_man.py
+  4caee71355b39560…       14159  test_doctor_rick_suite.py
+  88c1c646bfa84142…        4568  test_total_defrag.py
+  23c01637c3363ea7…       10675  total_defrag.py
+  2e404385dbbcd72c…        1491  transfer.py
+  50505515663b9736…        5505  unitmap.py
+  63885bbc51d26eb4…        2365  updates.py
+  06967918802ae20a…         135  .git/FETCH_HEAD
+  28d25bf82af4c0e2…          21  .git/HEAD
+  8bbdd103b7b79914…         872  .git/config
+  443a5f645c23c3d0…          83  .git/config.worktree
+  85ab6c163d43a17e…          73  .git/description
+  c6bd3c8e3dcbaa6c…        2452  .git/index
+  b8ce74d869a0b075…          41  .git/shallow
+  0223497a0b8b033a…         478  .git/hooks/applypatch-msg.sample
+  efc1401b0e99d1ff…        1972  .git/hooks/commit-msg.sample
+  9159720099ad5595…        4611  .git/hooks/fsmonitor-watchman.sample
+  81765af2daef3230…         189  .git/hooks/post-update.sample
+  e15c5b469ea3e0a6…         424  .git/hooks/pre-applypatch.sample
+  57185b7b9f05239d…        1649  .git/hooks/pre-commit.sample
+  d3825a70337940eb…         416  .git/hooks/pre-merge-commit.sample
+  ecce9c7e04d3f5dd…        1374  .git/hooks/pre-push.sample
+  4febce8677900523…        4898  .git/hooks/pre-rebase.sample
+  a4c3d2b9c7bb3fd8…         544  .git/hooks/pre-receive.sample
+  e9ddcaa4189fddd2…        1492  .git/hooks/prepare-commit-msg.sample
+  a53d0741798b287c…        2783  .git/hooks/push-to-checkout.sample
+  44ebfc923dc5466b…        2308  .git/hooks/sendemail-validate.sample
+  8d5f2fa83e103cf0…        3650  .git/hooks/update.sample
+  6671fe83b7a07c89…         240  .git/info/exclude
+  6428fa6724994f30…         218  .git/logs/HEAD
+  f729ca246c62904e…         227  .git/logs/refs/heads/main
+  b4b4685823dadc4f…         326  .git/logs/refs/remotes/origin/main
+  dee5bdb748ebe593…        1075  .git/objects/00/c999390c0e7b76d6caf015f8378bfd10bdee21
+  4a6496e48a0a05a0…        1567  .git/objects/19/cff095f6b692918fe7ec548649d5696f4029c3
+  0ae88602f05bee71…        1819  .git/objects/1f/d682014ee87b7f25a1e6b80f3b402e3a28b05a
+  0f2e833e39805d95…        1923  .git/objects/24/16344ecc436a9398bbf660e76e8ff5f6ab919e
+  3a55e6402f7b5fe5…        1680  .git/objects/24/20b9d237826b6d339ad42d873741385202c82b
+  8a81b5ecf4cd99d3…        1781  .git/objects/2b/4b5d79bf22ae8b551bd26c9e71dfcbbc165f84
+  451db89ca75560fd…        3900  .git/objects/2e/348b8f0af46dc71ffa56c4582f1fcf630228d3
+  5b4359cb967776d6…         942  .git/objects/3a/dd86440aaafdaf62e34f641e61f7848a4254a6
+  5a177ae2f6256149…        2141  .git/objects/3a/ed2ea938e1947326ccbcd9eb337d3dc3570777
+  e40237ae7e80983a…          51  .git/objects/3c/d2a4da697f548b001198ab91f7c2e407ff63f0
+  c8805edbb3859a9f…         615  .git/objects/40/6b746f5c3effa92aa21f9f9f6ec426a8d59013
+  3e2927b038ff4c9c…        2364  .git/objects/45/259346efc6d62e6b8eab647bbbabad1c5a08b6
+  cff54d4a0a4d8d56…        1012  .git/objects/5b/e0597e13c4f1f45d5923935999c08d20b2d1c5
+  9f79eac57b4592b0…         709  .git/objects/60/91d188d474def6098cb9313cdd4197bb591266
+  334008c5a398cc13…         789  .git/objects/65/7d8a8399839e6220c613d3160935aeec82f675
+  3d5184c7813c669e…        3537  .git/objects/6b/6a482746e12d50ab7c0ca26a9e3c0b7927e166
+  7af4359869347a49…         107  .git/objects/72/44eb3b643f4cb172049e7a355066e239eb5f85
+  0d173a0b9cd82716…         388  .git/objects/7d/fa53392374969410b30fe73a5e4ba5bab08268
+  a75c637f93e01c47…        1137  .git/objects/96/cd42af753597b448e22f5ae18e6e725ab6b11e
+  476180838499b1c5…         970  .git/objects/af/adea327ff330b1846e2af72df1de50054ef354
+  60001e0161a1b288…        4153  .git/objects/b2/a52bd6ec5e4656711d51b3461621ef277cc7cc
+  1badad605325bacf…        1572  .git/objects/b3/6d1f6a1b2d40e82cbc9373cc91e7491cf41ce5
+  d4ee54fadef08e57…        2589  .git/objects/b8/b0d45d997738989f196b04d7a1b1d9f41603d9
+  13bfc534a0dae338…        1676  .git/objects/c0/3dfc97de604fe9cc6b021ca6822422c21d5b4a
+  400fce626337bd4c…        1769  .git/objects/c3/aae98d0690300f40910c84bd06f6fbe205d35a
+  cdc577cfdd8a31b4…        4478  .git/objects/ce/62d855c156758f202b5d61c0aab563e14ba1e7
+  cfcff4d3beb7904f…        1029  .git/objects/d7/8e1b5e499ad6396893d4249b800016440d326c
+  125c963e561a509e…        2404  .git/objects/e6/422f4e5ff0e0ac90f722bb26b09185fd74f735
+  eace03315ac70752…        1229  .git/objects/e6/83b9e9b9a76d80149e7652f7e4e726cd97454a
+  81fc497679da9de8…        2091  .git/objects/eb/f1eeff304a8dec5b28461a8d1b0dd5616235e1
+  f442f47d79f04126…         147  .git/objects/ed/811ebb6a0ab0af686cab24eb7d380a0bb484e8
+  d0686c9dee26c70b…         138  .git/objects/f0/1c4470a2d24ccd8fb994c84c15800e3b754a32
+  b8ce74d869a0b075…          41  .git/refs/heads/main
+  b8ce74d869a0b075…          41  .git/refs/remotes/origin/main
+  cffd705a6f6fd075…        2317  .github/workflows/ricky-evaluation.yml
+  4c0f313d148900e3…        2660  .github/workflows/total-defrag-test.yml
+
+STATION 2 — INTEGRITY
+No bundle manifest presented. The bench built a bundle of the design on the Bond-and-Nasty road and verified it:
+Bundle: 87 files, 204629 bytes — verification: ALL CLEAN
+
+STATION 3 — STRUCTURE
+Python files: 17   Compile: 17 clean, 0 failed
+Self-test (declared in the manifest): python3 selftest.py
+Exit code: 0   PASS lines: 67   FAIL lines: 0   Ran in 2.67s
+  | PASS the installer uninstalls with a clean receipt
+  | PASS a second uninstall refuses plainly
+  | VERDICT: ALL PROVEN.
+
+STATION 4 — IDENTITY & SEED
+Manifest presented: BENCH.json
+Name it presents: DOCTOR RICK 1
+What it says it is: The AARPOTECH Windows instrument suite — Just Examination, The Spin Man, Total Defrag, The Captain's Updater, The Second in Command, CPU Peak Meter, Diagnostic, End Task, Update Info — by Richard Dale Medcoff Jr., AARPOTECH.
+Values it declares: true words in the papers, honest counts, nothing forced on anybody, the law stands before the act
+Claim: the suite's door stands (doctor_rick.py)
+  -> PROVEN
+Claim: the Diagnostic stands (diagnose.py)
+  -> PROVEN
+Claim: the installer stands (install.py)
+  -> PROVEN
+Claim: the license rides aboard
+  -> PROVEN
+Claim: Total Defrag prints its law
+  -> PROVEN
+Claim: the suite carries its proof battery
+  -> PROVEN
+Claim: the suite presents twenty files or more
+  -> PROVEN
+
+STATION 5 — METERS
+Intake (walk + SHA-256 of every file): 0.00s for 0.20 MB — 95.8 MB/s — load band green (house bars: green >= 40 MB/s, yellow >= 15)
+Whole bench run: 2.74s
+Bands are the house load bands, green/yellow/red, with the raw numbers printed — the MLPerf shape: timed, bounded, reported under stated conditions.
+
+STATION 6 — NO-BRAIN WALK
+Inner material is listed by name and size only. The bench does not open it and does not copy it.
+Inner material found: NONE — no file carries a brain/key/sealed/kernel/bank marker in its name.
+
+STATION 7 — DRIVERS (the Computer Update System)
+THE COMPUTER UPDATE SYSTEM — the one-button sweep
+Bench Press 2027 · governed by Ricky, Artificial Intelligence Benchmark Tester
+Sweep time: 2026-12-28 06:43 UTC
+Driver links: the fleet driver link library has NOT landed yet — this sweep benches against the programs' own manifests, and says so.
+
+APPLICATION: DOCTOR RICK 1
+  folder: /home/runner/work/doctor-rick-full/doctor-rick-full/app
+  No driver manifest presented — no drivers declared for the bench to check. Printed plainly; nothing invented.
+
+THE LEDGER — 0 CURRENT · 0 UPDATED · 0 NOT CHECKED · 0 ABSENT · 0 DEFERRED
+Stamps are the bench's honesty stamps: a driver is CURRENT only when both versions were read; anything unread is NOT CHECKED, with its reason printed — never "up to date" on a guess.
+
+STATION 8 — THE LEARNING ROOM (contained; no way out)
+The design's own documents are the provisioned material — loaded by the test-giver through intake, before the questioning. The competitor (the bench's standard student, the measuring instrument, named openly) has no access to the outside at all: all it has is what the room gave its core.
+Provisioned: 5 source(s), 233 passages; the room is sealed.
+Quiz drawn from the provisioned material: 134 facts, fixed before the first round.
+  Round 1 — studied 58/233 passages — quiz 34/134
+  Round 2 — studied 116/233 passages — quiz 90/134
+  Round 3 — studied 175/233 passages — quiz 102/134
+  Round 4 — studied 233/233 passages — quiz 134/134
+The curve is the record: the bench measures the climb, not just the finish (the Captain's learning-curve principle).
+
+--------------------------------------------------------------------
+Governed, scored, and signed by Ricky — Artificial Intelligence Benchmark Tester.
+The bench examines; it does not absorb. Nothing of this design's inner material was copied into Ricky — this report is the only thing that leaves the run.
+"Minty Moe, by Richard Dale Medcoff Jr., AARPOTECH"
