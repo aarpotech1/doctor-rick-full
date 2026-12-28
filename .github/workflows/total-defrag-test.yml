@@ -2,6 +2,9 @@ name: Doctor Rick — compile, test and build
 
 on:
   push:
+    paths-ignore:
+      - RICKY-REPORT.txt
+      - RICKY-BENCH-RUN.txt
   workflow_dispatch:
 
 jobs:

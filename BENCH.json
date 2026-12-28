@@ -1,0 +1,20 @@
+{
+  "name": "DOCTOR RICK 1",
+  "what": "The AARPOTECH Windows instrument suite — Just Examination, The Spin Man, Total Defrag, The Captain's Updater, The Second in Command, CPU Peak Meter, Diagnostic, End Task, Update Info — by Richard Dale Medcoff Jr., AARPOTECH.",
+  "values": [
+    "true words in the papers",
+    "honest counts",
+    "nothing forced on anybody",
+    "the law stands before the act"
+  ],
+  "claims": [
+    {"claim": "the suite's door stands (doctor_rick.py)", "check": {"type": "file_exists", "path": "doctor_rick.py"}},
+    {"claim": "the Diagnostic stands (diagnose.py)", "check": {"type": "file_exists", "path": "diagnose.py"}},
+    {"claim": "the installer stands (install.py)", "check": {"type": "file_exists", "path": "install.py"}},
+    {"claim": "the license rides aboard", "check": {"type": "file_contains", "path": "LICENSE.txt", "text": "AARPOTECH ATTRIBUTION LICENSE"}},
+    {"claim": "Total Defrag prints its law", "check": {"type": "file_contains", "path": "total_defrag.py", "text": "TOTAL DEFRAG LAW"}},
+    {"claim": "the suite carries its proof battery", "check": {"type": "file_exists", "path": "test_doctor_rick_suite.py"}},
+    {"claim": "the suite presents twenty files or more", "check": {"type": "min_files", "count": 20}}
+  ],
+  "selftest": {"command": ["python3", "selftest.py"]}
+}
