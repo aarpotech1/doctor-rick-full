@@ -44,103 +44,48 @@ DESIGN UNDER TEST: DOCTOR RICK 1
 --------------------------------------------------------------------
 
 STATION 1 — INTAKE
-Files: 87   Total bytes: 204629
-  d59c4afd14a4ec65…        1332  BENCH.json
+Files: 32   Total bytes: 160664
+  72b019a91fda92de…        1641  BENCH.json
   aa3df68121dba056…         133  INSTALL.bat
   fd5455b4e06ce42b…        1678  LABEL.txt
   f9ed4a284d8f6ac0…        3185  LICENSE.txt
   6d689cd6276c3863…        3245  README-FULL.txt
   bb8ff5a43583f8c3…        3245  README.md
+  96873656b30a68ae…         695  RICKY-BENCH-RUN.txt
+  b1517236c8241659…       27228  RICKY-REPORT.txt
   80aff04d73b1d45b…         140  RUN-DOCTOR-RICK.bat
   f9c30a4e63de13fa…        5497  STORE-LISTING.txt
   87ba407c2c59aed7…       11482  captains_updater.py
   5a3341a1e071886b…        3926  cpu_peak_meter.py
   0d16c61d71773325…        5772  diagnose.py
   b09f830a562910e7…        1969  doctor_rick.py
+  83403d81e648cc88…        1984  drivers-manifest.json
   c80199a07aaca8de…        6117  end_task.py
   ca9317575feb572f…        4631  install.py
   d401115f01e97d12…        8418  just_examination.py
   19922a758e78ac38…        4416  meter.py
+  f4d44c118dca1c42…        6662  player.py
   75af3942fae8c800…        5107  second_in_command.py
   9d39b265a2c86593…        1305  selftest.py
   ff2e82e2f3eefd5f…        1815  shopify-products.csv
   80c776f863d6633e…        4136  spin_man.py
-  4caee71355b39560…       14159  test_doctor_rick_suite.py
+  3f466673ed68ceb9…       16405  test_doctor_rick_suite.py
   88c1c646bfa84142…        4568  test_total_defrag.py
   23c01637c3363ea7…       10675  total_defrag.py
   2e404385dbbcd72c…        1491  transfer.py
   50505515663b9736…        5505  unitmap.py
   63885bbc51d26eb4…        2365  updates.py
-  06967918802ae20a…         135  .git/FETCH_HEAD
-  28d25bf82af4c0e2…          21  .git/HEAD
-  8bbdd103b7b79914…         872  .git/config
-  443a5f645c23c3d0…          83  .git/config.worktree
-  85ab6c163d43a17e…          73  .git/description
-  c6bd3c8e3dcbaa6c…        2452  .git/index
-  b8ce74d869a0b075…          41  .git/shallow
-  0223497a0b8b033a…         478  .git/hooks/applypatch-msg.sample
-  efc1401b0e99d1ff…        1972  .git/hooks/commit-msg.sample
-  9159720099ad5595…        4611  .git/hooks/fsmonitor-watchman.sample
-  81765af2daef3230…         189  .git/hooks/post-update.sample
-  e15c5b469ea3e0a6…         424  .git/hooks/pre-applypatch.sample
-  57185b7b9f05239d…        1649  .git/hooks/pre-commit.sample
-  d3825a70337940eb…         416  .git/hooks/pre-merge-commit.sample
-  ecce9c7e04d3f5dd…        1374  .git/hooks/pre-push.sample
-  4febce8677900523…        4898  .git/hooks/pre-rebase.sample
-  a4c3d2b9c7bb3fd8…         544  .git/hooks/pre-receive.sample
-  e9ddcaa4189fddd2…        1492  .git/hooks/prepare-commit-msg.sample
-  a53d0741798b287c…        2783  .git/hooks/push-to-checkout.sample
-  44ebfc923dc5466b…        2308  .git/hooks/sendemail-validate.sample
-  8d5f2fa83e103cf0…        3650  .git/hooks/update.sample
-  6671fe83b7a07c89…         240  .git/info/exclude
-  6428fa6724994f30…         218  .git/logs/HEAD
-  f729ca246c62904e…         227  .git/logs/refs/heads/main
-  b4b4685823dadc4f…         326  .git/logs/refs/remotes/origin/main
-  dee5bdb748ebe593…        1075  .git/objects/00/c999390c0e7b76d6caf015f8378bfd10bdee21
-  4a6496e48a0a05a0…        1567  .git/objects/19/cff095f6b692918fe7ec548649d5696f4029c3
-  0ae88602f05bee71…        1819  .git/objects/1f/d682014ee87b7f25a1e6b80f3b402e3a28b05a
-  0f2e833e39805d95…        1923  .git/objects/24/16344ecc436a9398bbf660e76e8ff5f6ab919e
-  3a55e6402f7b5fe5…        1680  .git/objects/24/20b9d237826b6d339ad42d873741385202c82b
-  8a81b5ecf4cd99d3…        1781  .git/objects/2b/4b5d79bf22ae8b551bd26c9e71dfcbbc165f84
-  451db89ca75560fd…        3900  .git/objects/2e/348b8f0af46dc71ffa56c4582f1fcf630228d3
-  5b4359cb967776d6…         942  .git/objects/3a/dd86440aaafdaf62e34f641e61f7848a4254a6
-  5a177ae2f6256149…        2141  .git/objects/3a/ed2ea938e1947326ccbcd9eb337d3dc3570777
-  e40237ae7e80983a…          51  .git/objects/3c/d2a4da697f548b001198ab91f7c2e407ff63f0
-  c8805edbb3859a9f…         615  .git/objects/40/6b746f5c3effa92aa21f9f9f6ec426a8d59013
-  3e2927b038ff4c9c…        2364  .git/objects/45/259346efc6d62e6b8eab647bbbabad1c5a08b6
-  cff54d4a0a4d8d56…        1012  .git/objects/5b/e0597e13c4f1f45d5923935999c08d20b2d1c5
-  9f79eac57b4592b0…         709  .git/objects/60/91d188d474def6098cb9313cdd4197bb591266
-  334008c5a398cc13…         789  .git/objects/65/7d8a8399839e6220c613d3160935aeec82f675
-  3d5184c7813c669e…        3537  .git/objects/6b/6a482746e12d50ab7c0ca26a9e3c0b7927e166
-  7af4359869347a49…         107  .git/objects/72/44eb3b643f4cb172049e7a355066e239eb5f85
-  0d173a0b9cd82716…         388  .git/objects/7d/fa53392374969410b30fe73a5e4ba5bab08268
-  a75c637f93e01c47…        1137  .git/objects/96/cd42af753597b448e22f5ae18e6e725ab6b11e
-  476180838499b1c5…         970  .git/objects/af/adea327ff330b1846e2af72df1de50054ef354
-  60001e0161a1b288…        4153  .git/objects/b2/a52bd6ec5e4656711d51b3461621ef277cc7cc
-  1badad605325bacf…        1572  .git/objects/b3/6d1f6a1b2d40e82cbc9373cc91e7491cf41ce5
-  d4ee54fadef08e57…        2589  .git/objects/b8/b0d45d997738989f196b04d7a1b1d9f41603d9
-  13bfc534a0dae338…        1676  .git/objects/c0/3dfc97de604fe9cc6b021ca6822422c21d5b4a
-  400fce626337bd4c…        1769  .git/objects/c3/aae98d0690300f40910c84bd06f6fbe205d35a
-  cdc577cfdd8a31b4…        4478  .git/objects/ce/62d855c156758f202b5d61c0aab563e14ba1e7
-  cfcff4d3beb7904f…        1029  .git/objects/d7/8e1b5e499ad6396893d4249b800016440d326c
-  125c963e561a509e…        2404  .git/objects/e6/422f4e5ff0e0ac90f722bb26b09185fd74f735
-  eace03315ac70752…        1229  .git/objects/e6/83b9e9b9a76d80149e7652f7e4e726cd97454a
-  81fc497679da9de8…        2091  .git/objects/eb/f1eeff304a8dec5b28461a8d1b0dd5616235e1
-  f442f47d79f04126…         147  .git/objects/ed/811ebb6a0ab0af686cab24eb7d380a0bb484e8
-  d0686c9dee26c70b…         138  .git/objects/f0/1c4470a2d24ccd8fb994c84c15800e3b754a32
-  b8ce74d869a0b075…          41  .git/refs/heads/main
-  b8ce74d869a0b075…          41  .git/refs/remotes/origin/main
-  cffd705a6f6fd075…        2317  .github/workflows/ricky-evaluation.yml
+  fdbf9af597b41389…        2568  .github/workflows/ricky-evaluation.yml
   4c0f313d148900e3…        2660  .github/workflows/total-defrag-test.yml
 
 STATION 2 — INTEGRITY
 No bundle manifest presented. The bench built a bundle of the design on the Bond-and-Nasty road and verified it:
-Bundle: 87 files, 204629 bytes — verification: ALL CLEAN
+Bundle: 32 files, 160664 bytes — verification: ALL CLEAN
 
 STATION 3 — STRUCTURE
-Python files: 17   Compile: 17 clean, 0 failed
+Python files: 18   Compile: 18 clean, 0 failed
 Self-test (declared in the manifest): python3 selftest.py
-Exit code: 0   PASS lines: 67   FAIL lines: 0   Ran in 2.67s
+Exit code: 0   PASS lines: 72   FAIL lines: 0   Ran in 2.97s
   | PASS the installer uninstalls with a clean receipt
   | PASS a second uninstall refuses plainly
   | VERDICT: ALL PROVEN.
@@ -162,12 +107,16 @@ Claim: Total Defrag prints its law
   -> PROVEN
 Claim: the suite carries its proof battery
   -> PROVEN
+Claim: the seat at the games library stands (player.py)
+  -> PROVEN
+Claim: the driver manifest stands (drivers-manifest.json)
+  -> PROVEN
 Claim: the suite presents twenty files or more
   -> PROVEN
 
 STATION 5 — METERS
-Intake (walk + SHA-256 of every file): 0.00s for 0.20 MB — 95.8 MB/s — load band green (house bars: green >= 40 MB/s, yellow >= 15)
-Whole bench run: 2.74s
+Intake (walk + SHA-256 of every file): 0.00s for 0.15 MB — 127.8 MB/s — load band green (house bars: green >= 40 MB/s, yellow >= 15)
+Whole bench run: 3.06s
 Bands are the house load bands, green/yellow/red, with the raw numbers printed — the MLPerf shape: timed, bounded, reported under stated conditions.
 
 STATION 6 — NO-BRAIN WALK
@@ -177,24 +126,50 @@ Inner material found: NONE — no file carries a brain/key/sealed/kernel/bank ma
 STATION 7 — DRIVERS (the Computer Update System)
 THE COMPUTER UPDATE SYSTEM — the one-button sweep
 Bench Press 2027 · governed by Ricky, Artificial Intelligence Benchmark Tester
-Sweep time: 2026-12-28 06:43 UTC
+Sweep time: 2026-12-28 06:49 UTC
 Driver links: the fleet driver link library has NOT landed yet — this sweep benches against the programs' own manifests, and says so.
 
 APPLICATION: DOCTOR RICK 1
-  folder: /home/runner/work/doctor-rick-full/doctor-rick-full/app
-  No driver manifest presented — no drivers declared for the bench to check. Printed plainly; nothing invented.
+  folder: /home/runner/work/doctor-rick-full/doctor-rick-full/stage
+  driver manifest read: drivers-manifest.json (6 entries)
+  ROAD — SUPPORTING RUNTIMES (no single road)
+    [NOT CHECKED] Python runtime
+      license: PSF License (Python Software Foundation) (open source, named)
+      answers when called: ANSWERED — the source center answered (HTTP 200)
+      source not reached (HTTPError: HTTP Error 404: Not Found)
+    [NOT CHECKED] psutil
+      license: BSD-3-Clause (open source, named)
+      answers when called: ANSWERED — the source center answered (HTTP 200)
+      source not reached (HTTPError: HTTP Error 404: Not Found)
+    [NOT CHECKED] PowerShell
+      license: MIT (open source, named)
+      answers when called: ANSWERED — the source center answered the bench's call
+      the source currently offers 7.7.1 (read live from the maker's releases (GitHub API): tag v7.7.1), but the version aboard is not recorded in the manifest — the bench never calls a driver current on a guess
+    [NOT CHECKED] winget
+      license: MIT (open source, named)
+      answers when called: ANSWERED — the source center answered the bench's call
+      the source currently offers 1.30.320 (read live from the maker's releases (GitHub API): tag v1.30.320), but the version aboard is not recorded in the manifest — the bench never calls a driver current on a guess
+    [NOT CHECKED] pnputil
+      license: Microsoft Windows components (named; open-source reading NOT PROVEN)
+      answers when called: NOT CHECKED — no link to call; the platform answers on the device itself
+      license named (Microsoft Windows components) but not recognized as an open license on the bench's shelf
+      no source link stands in the manifest — the channel is directed (the maker's own tool or the OS update road), and no version is offered to the bench
+    [NOT CHECKED] smartmontools
+      license: GPL-2.0 (open source, named)
+      answers when called: ANSWERED — the source center answered the bench's call
+      the source currently offers 7 (read live from the maker's releases (GitHub API): tag RELEASE_7_5), but the version aboard is not recorded in the manifest — the bench never calls a driver current on a guess
 
-THE LEDGER — 0 CURRENT · 0 UPDATED · 0 NOT CHECKED · 0 ABSENT · 0 DEFERRED
+THE LEDGER — 0 CURRENT · 0 UPDATED · 6 NOT CHECKED · 0 ABSENT · 0 DEFERRED
 Stamps are the bench's honesty stamps: a driver is CURRENT only when both versions were read; anything unread is NOT CHECKED, with its reason printed — never "up to date" on a guess.
 
 STATION 8 — THE LEARNING ROOM (contained; no way out)
 The design's own documents are the provisioned material — loaded by the test-giver through intake, before the questioning. The competitor (the bench's standard student, the measuring instrument, named openly) has no access to the outside at all: all it has is what the room gave its core.
-Provisioned: 5 source(s), 233 passages; the room is sealed.
-Quiz drawn from the provisioned material: 134 facts, fixed before the first round.
-  Round 1 — studied 58/233 passages — quiz 34/134
-  Round 2 — studied 116/233 passages — quiz 90/134
-  Round 3 — studied 175/233 passages — quiz 102/134
-  Round 4 — studied 233/233 passages — quiz 134/134
+Provisioned: 7 source(s), 408 passages; the room is sealed.
+Quiz drawn from the provisioned material: 194 facts, fixed before the first round.
+  Round 1 — studied 102/408 passages — quiz 90/194
+  Round 2 — studied 204/408 passages — quiz 126/194
+  Round 3 — studied 306/408 passages — quiz 136/194
+  Round 4 — studied 408/408 passages — quiz 194/194
 The curve is the record: the bench measures the climb, not just the finish (the Captain's learning-curve principle).
 
 --------------------------------------------------------------------
