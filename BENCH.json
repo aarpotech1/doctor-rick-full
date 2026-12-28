@@ -14,7 +14,10 @@
     {"claim": "the license rides aboard", "check": {"type": "file_contains", "path": "LICENSE.txt", "text": "AARPOTECH ATTRIBUTION LICENSE"}},
     {"claim": "Total Defrag prints its law", "check": {"type": "file_contains", "path": "total_defrag.py", "text": "TOTAL DEFRAG LAW"}},
     {"claim": "the suite carries its proof battery", "check": {"type": "file_exists", "path": "test_doctor_rick_suite.py"}},
+    {"claim": "the seat at the games library stands (player.py)", "check": {"type": "file_exists", "path": "player.py"}},
+    {"claim": "the driver manifest stands (drivers-manifest.json)", "check": {"type": "file_exists", "path": "drivers-manifest.json"}},
     {"claim": "the suite presents twenty files or more", "check": {"type": "min_files", "count": 20}}
   ],
-  "selftest": {"command": ["python3", "selftest.py"]}
+  "selftest": {"command": ["python3", "selftest.py"]},
+  "player": {"command": ["python3", "player.py"]}
 }

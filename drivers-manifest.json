@@ -1,0 +1,25 @@
+{
+  "program": "DOCTOR RICK 1",
+  "about": "The drivers and runtimes DOCTOR RICK 1 declares to the Computer Update System: what the suite stands on, from official maker channels only, named with its license; anything the bench cannot read is stamped NOT CHECKED with its reason, by the honesty rule.",
+  "entries": [
+    {"name": "Python runtime", "road": "supporting", "layer": "supporting runtime — runs every instrument",
+     "channel": "the maker's official releases", "url": "https://github.com/python/cpython/releases",
+     "license": "PSF License (Python Software Foundation)"},
+    {"name": "psutil", "road": "supporting", "layer": "supporting runtime — CPU Peak Meter, the live RAM/disk meter coverage and the Excel reading",
+     "channel": "the maker's official releases", "url": "https://github.com/giampaolo/psutil/releases",
+     "license": "BSD-3-Clause"},
+    {"name": "PowerShell", "road": "supporting", "layer": "supporting runtime — the road to Windows Update's driver list",
+     "channel": "the maker's official releases", "url": "https://github.com/PowerShell/PowerShell/releases",
+     "license": "MIT"},
+    {"name": "winget", "road": "supporting", "layer": "supporting runtime — the Windows apps road of The Captain's Updater",
+     "channel": "the maker's official releases", "url": "https://github.com/microsoft/winget-cli/releases",
+     "license": "MIT"},
+    {"name": "pnputil", "road": "supporting", "layer": "supporting runtime — reads the installed driver packages (ships with Windows; a directed channel)",
+     "channel": "Windows itself — directed, no download road", "url": "",
+     "license": "Microsoft Windows components"},
+    {"name": "smartmontools", "road": "supporting", "layer": "supporting runtime — SMART health counters in Just Examination (optional)",
+     "channel": "the maker's official releases", "url": "https://github.com/smartmontools/smartmontools/releases",
+     "license": "GPL-2.0"}
+  ],
+  "quiet": false
+}

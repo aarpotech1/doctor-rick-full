@@ -65,6 +65,43 @@ def main():
         check("the door runs Update Info by number",
               r.returncode == 0 and "UPDATE INFORMATION" in r.stdout, r.stdout + r.stderr)
 
+        small_dict = os.path.join(tmp, "words.txt")
+        with open(small_dict, "w") as f: f.write("cat\ndog\nact\ncart\n")
+        seat = subprocess.Popen([sys.executable, os.path.join(HERE, "player.py")],
+                                stdin=subprocess.PIPE, stdout=subprocess.PIPE,
+                                text=True, encoding="utf-8", bufsize=1)
+        def ask(obj):
+            seat.stdin.write(json.dumps(obj) + "\n"); seat.stdin.flush()
+            return json.loads(seat.stdout.readline())
+        try:
+            ask({"hello": "ricky-seat/1", "dictionary": small_dict})
+            check("the seat answers math exactly",
+                  ask({"game": "math", "problem": "37 + 48"})["answer"] == 85
+                  and ask({"game": "math", "problem": "12 x 11 + 5"})["answer"] == 137
+                  and ask({"game": "math", "problem": "84 / 7"})["answer"] == 12)
+            legal = ["e2e4", "d2d4", "g1f3"]
+            check("the seat plays a legal chess move from the bench's list",
+                  ask({"game": "chess",
+                       "state": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+                       "legal_moves": legal}).get("move") in legal)
+            legal_ck = ["a3-b4", "c3-d4"]
+            check("the seat plays a legal checkers move from the bench's list",
+                  ask({"game": "checkers", "state": "R:r@a3,r@c3|B:b@b6|turn:r",
+                       "legal_moves": legal_ck}).get("move") in legal_ck)
+            reply = ask({"game": "scrabble", "rack": "ACRT", "bag": 40, "scores": {}})
+            check("the seat plays a word from the bench's one dictionary",
+                  str(reply.get("word", "")).upper() in ("CART", "CAT", "ACT"), str(reply))
+        finally:
+            try:
+                seat.stdin.close(); seat.terminate(); seat.wait(timeout=10)
+            except Exception:
+                seat.kill()
+            seat.stdout.close()
+        r = subprocess.run([sys.executable, os.path.join(HERE, "player.py")],
+                           input="", capture_output=True, text=True, encoding="utf-8",
+                           errors="replace")
+        check("the seat stands down cleanly on an empty input", r.returncode == 0, r.stderr)
+
         for script, args in (("just_examination.py", (img,)),
                              ("spin_man.py", (img,)),
                              ("total_defrag.py", (tmp,)),

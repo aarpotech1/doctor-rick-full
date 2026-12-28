@@ -27,6 +27,7 @@ jobs:
         run: python -m pip install psutil
       - name: Ricky runs the bench on DOCTOR RICK
         run: |
+          rm -rf app/.git
           python bench/bench.py app --report "$PWD/RICKY-REPORT.txt" > bench-run.txt 2>&1 || true
           tail -n 5 bench-run.txt || true
       - name: The bench digest — the stations at a glance
