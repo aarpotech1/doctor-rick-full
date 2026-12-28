@@ -4,6 +4,7 @@ on:
   push:
     paths-ignore:
       - RICKY-REPORT.txt
+      - RICKY-BENCH-RUN.txt
   workflow_dispatch:
 
 permissions:
@@ -27,8 +28,10 @@ jobs:
         run: python -m pip install psutil
       - name: Ricky runs the bench on DOCTOR RICK
         run: |
-          rm -rf app/.git
-          python bench/bench.py app --report "$PWD/RICKY-REPORT.txt" > bench-run.txt 2>&1 || true
+          mkdir -p stage
+          cp -r app/. stage/
+          rm -rf stage/.git
+          python bench/bench.py stage --report "$PWD/RICKY-REPORT.txt" > bench-run.txt 2>&1 || true
           tail -n 5 bench-run.txt || true
       - name: The bench digest — the stations at a glance
         run: |
@@ -40,8 +43,10 @@ jobs:
           text = open(p, encoding="utf-8", errors="replace").read()
           keys = ("DESIGN UNDER TEST", "STATION", "Files:", "Bundle:", "Python files:",
                   "Self-test", "Exit code:", "Manifest presented", "Name it presents",
-                  "Claim:", "->", "Intake (walk", "Inner material found", "Games:",
-                  "VERDICT", "NOT RUN", "REPORT")
+                  "Claim:", "->", "Intake (walk", "Inner material found",
+                  "THE GAMES LIBRARY", "Seat", "Result:", "ROAD —", "[CURRENT]",
+                  "[UPDATED]", "[NOT CHECKED]", "[ABSENT]", "[DEFERRED]",
+                  "THE LEDGER", "REPORT")
           for ln in text.splitlines():
               if any(k in ln for k in keys):
                   print(ln[:200])
